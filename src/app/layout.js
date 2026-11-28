@@ -1,6 +1,5 @@
 import { Cairo, MuseoModerno } from "next/font/google";
 import "./globals.css";
-import "lenis/dist/lenis.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
 const cairo = Cairo({
@@ -13,6 +12,7 @@ const museoModerno = MuseoModerno({
   subsets: ["latin"],
   variable: "--font-museo",
   display: "swap",
+  preload: false,
 });
 
 const siteTitle = "OrbitHub | كلية الحاسبات وتقنية المعلومات";

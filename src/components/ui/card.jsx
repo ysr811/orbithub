@@ -44,10 +44,7 @@ function CardDescription({ className, ...props }) {
   return (
     <div
       data-slot="card-description"
-      className={cn(
-        "font-cairo text-xs sm:text-sm text-muted-foreground leading-relaxed",
-        className
-      )}
+      className={cn("font-cairo text-base", className)}
       {...props}
     />
   );
@@ -67,7 +64,7 @@ function CardContent({ className, ...props }) {
   return (
     <div
       data-slot="card-content"
-      className={cn("font-cairo text-sm text-foreground/90", className)}
+      className={cn("font-cairo text-base text-foreground/90", className)}
       {...props}
     />
   );

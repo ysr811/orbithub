@@ -9,7 +9,6 @@ export default function MaterialsLayout({ children }) {
       </Suspense>
 
       <main className="flex-1 w-full flex flex-col pb-6 sm:pb-8">
-        <h1 className="sr-only">الملازم والملخصات الدراسية</h1>
         {children}
       </main>
     </div>

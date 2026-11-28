@@ -3,7 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MessageCircle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import ReindexButton from "@/components/docs/ReindexButton";
+import ReindexButton from "./ReindexButton";
 
 export default function MarkdownViewer({ content }) {
   return (
@@ -38,24 +38,24 @@ export default function MarkdownViewer({ content }) {
             }
 
             return (
-              <p className="text-sm sm:text-base text-foreground/85 leading-relaxed mb-4">
+              <p className="text-foreground/85 mb-4">
                 {children}
               </p>
             );
           },
           ul: ({ children }) => (
-            <ul className="list-disc list-outside mr-5 space-y-2 mb-5 text-sm sm:text-base text-foreground/85">
+            <ul className="list-disc list-outside mr-5 space-y-2 mb-5 text-foreground/85">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal list-outside mr-5 space-y-2 mb-5 text-sm sm:text-base text-foreground/85">
+            <ol className="list-decimal list-outside mr-5 space-y-2 mb-5 text-foreground/85">
               {children}
             </ol>
           ),
-          li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+          li: ({ children }) => <li>{children}</li>,
           blockquote: ({ children }) => (
-            <blockquote className="bg-yellow-100/50 py-3 px-4 rounded-lg my-5 text-sm sm:text-base text-foreground/90 font-medium leading-relaxed">
+            <blockquote className="bg-yellow-100/50 py-3 px-4 rounded-lg my-5 text-foreground/90 font-medium">
               {children}
             </blockquote>
           ),

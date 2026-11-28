@@ -16,7 +16,7 @@ export default function NotFound() {
         <h1 className="text-2xl sm:text-4xl font-black font-cairo text-foreground">
           أنت الآن خارج المدار!
         </h1>
-        <p className="text-sm sm:text-base text-muted-foreground font-cairo max-w-md leading-relaxed">
+        <p className="font-cairo max-w-md">
           يبدو أنك سلكت مساراً غير موجود، أو تم نقل هذه الصفحة إلى إحداثيات أخرى داخل المنصة.
         </p>
           <Button

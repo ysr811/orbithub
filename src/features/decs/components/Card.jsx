@@ -35,7 +35,7 @@ export default function DocCard({ doc }) {
       </div>
 
       <div className="p-5 sm:p-6 overflow-hidden">
-        <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-2">
+        <p className="line-clamp-2">
           {doc.description}
         </p>
       </div>

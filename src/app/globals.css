@@ -106,13 +106,22 @@ body {
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground text-base;
   }
   html {
     @apply font-sans;
+  }
+  p {
+    @apply text-muted-foreground leading-relaxed;
+    font-size: 1rem;
+  }
+  li,
+  blockquote {
+    @apply leading-relaxed;
+    font-size: 1rem;
   }
 }
 
@@ -144,12 +153,3 @@ body {
   animation: skeleton-shimmer 1.6s linear infinite;
   pointer-events: none;
 }
-
-/* .dark .skeleton-shimmer::after {
-  background: linear-gradient(
-    90deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.08) 50%,
-    transparent 80%
-  );
-} */

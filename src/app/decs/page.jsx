@@ -1,5 +1,5 @@
 import { docsList } from "@/data/docs";
-import DocCard from "@/components/docs/DocCard";
+import Card from "@/features/decs/components/Card";
 
 export const metadata = {
   title: "المقالات والأدلة | OrbitHub",
@@ -14,7 +14,7 @@ export default function DecsOverviewPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {docsList.map((doc) => (
-          <DocCard key={doc.slug} doc={doc} />
+          <Card key={doc.slug} doc={doc} />
         ))}
       </div>
     </div>

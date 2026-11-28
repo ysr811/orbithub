@@ -3,25 +3,42 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { IconSelect } from "@/components/ui/select";
-import { Menu, SlidersHorizontal, X } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  BookOpen,
+  FileText,
+  Home,
+  Info,
+  Menu,
+  SlidersHorizontal,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
-import PreferencesModal from "@/components/PreferencesModal";
+
+const PreferencesModal = dynamic(
+  () => import("@/components/PreferencesModal"),
+  { ssr: false }
+);
 
 const navLinks = [
-  { name: "الرئيسية", href: "/" },
-  { name: "الملازم", href: "/materials" },
-  { name: "المقالات", href: "/decs" },
-  { name: "من نحن", href: "/decs/about-us" },
+  { name: "الرئيسية", href: "/", icon: Home },
+  { name: "الملازم", href: "/materials", icon: BookOpen },
+  { name: "المقالات", href: "/decs", icon: FileText },
+  { name: "من نحن", href: "/decs/about-us", icon: Info },
 ];
 
 export default function Header() {
-  const router = useRouter();
   const pathname = usePathname();
   const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
-  const [isBetaBannerVisible, setIsBetaBannerVisible] = useState(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrollState, setScrollState] = useState({
     visible: true,
     scrolled: false,
@@ -72,7 +89,9 @@ export default function Header() {
   const isCurrentPath = scrollState.path === pathname;
   const isScrolled = isCurrentPath ? scrollState.scrolled : false;
   const isVisible =
-    isPreferencesOpen || (isCurrentPath ? scrollState.visible : true);
+    isPreferencesOpen ||
+    isMobileMenuOpen ||
+    (isCurrentPath ? scrollState.visible : true);
 
   const activeHref =
     navLinks.find((link) => pathname === link.href)?.href ??
@@ -82,26 +101,7 @@ export default function Header() {
     "";
 
   return (
-    <>
-      {pathname === "/" && isBetaBannerVisible && (
-        <div
-          dir="rtl"
-          className="relative -mx-4 sm:-mx-6 lg:-mx-8 px-12 py-2 bg-primary text-primary-foreground flex items-center justify-center text-center text-xs sm:text-sm font-medium gap-4"
-        >
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            onClick={() => setIsBetaBannerVisible(false)}
-            aria-label="إغلاق الإشعار"
-            className="text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground"
-            >
-            <X />
-          </Button>
-          <span>المنصة قيد التطوير ولم تُطلق رسمياً بعد.</span>
-        </div>
-      )}
-      <header
+    <header
       dir="rtl"
       className={cn(
         "sticky top-0 z-50 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 transition-all duration-300 ease-in-out bg-background",
@@ -156,6 +156,7 @@ export default function Header() {
             type="button"
             variant="ghost"
             size="icon"
+            className="hidden md:inline-flex"
             onClick={() => setIsPreferencesOpen(true)}
             title="تحديد أو تغيير مستواك الدراسي"
             aria-label="تحديد أو تغيير مستواك الدراسي"
@@ -167,34 +168,79 @@ export default function Header() {
             تصفح الملازم
           </Button>
 
-          {/* Mobile Native OS Navigation (Leverages OS-native Picker / Action Sheet) */}
-          <IconSelect
-          variant=""
+          {/* Mobile Navigation Menu Trigger */}
+          <Button
+            type="button"
+            variant="default"
+            size="icon"
             className="md:hidden"
-            aria-label="قائمة التنقل السريع"
-            value={activeHref}
-            placeholder="الانتقال إلى..."
-            options={navLinks.map((link) => ({
-              value: link.href,
-              label: link.name,
-            }))}
-            onValueChange={(targetPath) => {
-              if (targetPath && targetPath !== pathname) {
-                router.push(targetPath);
-              }
-            }}
-            icon={<Menu strokeWidth={2} />}
-          />
+            onClick={() => setIsMobileMenuOpen(true)}
+            aria-label="فتح قائمة التنقل"
+            aria-expanded={isMobileMenuOpen}
+          >
+            <Menu strokeWidth={2} />
+          </Button>
         </div>
       </div>
 
+      {/* Mobile Navigation Menu */}
+      <Dialog open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+        <DialogContent
+          dir="rtl"
+          className="md:hidden max-w-sm gap-4 p-6"
+        >
+          <DialogHeader>
+            <DialogTitle className="text-lg">القائمة</DialogTitle>
+          </DialogHeader>
+
+          <nav aria-label="التنقل الرئيسي" className="flex flex-col gap-1.5">
+            {navLinks.map((link) => {
+              const isActive = link.href === activeHref;
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 min-h-12 px-4 py-3 rounded-2xl font-cairo text-base transition-colors",
+                    isActive
+                      ? "bg-primary/10 text-primary font-bold"
+                      : "text-foreground/80 font-medium hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  <Icon className="size-5 shrink-0" strokeWidth={isActive ? 2.25 : 1.75} />
+                  <span>{link.name}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <Separator />
+
+          <Button
+            type="button"
+            variant="outline"
+            fullWidth
+            icon={<SlidersHorizontal strokeWidth={2} />}
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              setIsPreferencesOpen(true);
+            }}
+          >
+            تغيير المستوى والتخصص والترم
+          </Button>
+        </DialogContent>
+      </Dialog>
+
       {/* Quick Level & Semester Preferences Modal */}
-      <PreferencesModal
-        isOpen={isPreferencesOpen}
-        onOpenChange={setIsPreferencesOpen}
-        initialStep={2}
-      />
-      </header>
-    </>
+      {isPreferencesOpen && (
+        <PreferencesModal
+          isOpen={isPreferencesOpen}
+          onOpenChange={setIsPreferencesOpen}
+          initialStep={2}
+        />
+      )}
+    </header>
   );
 }

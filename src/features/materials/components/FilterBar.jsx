@@ -27,7 +27,7 @@ export default function MaterialFilterBar({
             }
             onClear={() => setSearchQuery("")}
             clearLabel="مسح نص البحث"
-            className="h-11 md:h-11 ps-10 pe-16 rounded-xl border-border bg-card text-foreground text-xs sm:text-sm focus-visible:ring-1 focus-visible:ring-primary transition-colors shadow-none"
+            className="h-11 md:h-11 ps-10 pe-16 rounded-xl border-border bg-card text-foreground text-base md:text-sm focus-visible:ring-1 focus-visible:ring-primary transition-colors shadow-none"
           />
         </div>
 

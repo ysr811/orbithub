@@ -20,7 +20,7 @@ const inputVariants = cva(
     variants: {
       size: {
         sm: "h-9 md:h-8 rounded-lg px-3 py-1.5 text-xs",
-        default: "h-11 md:h-9 rounded-xl px-3.5 py-2 text-xs sm:text-sm",
+        default: "h-11 md:h-9 rounded-xl px-3.5 py-2 text-base md:text-sm",
         lg: "h-12 md:h-11 rounded-xl px-4 py-2.5 text-sm sm:text-base",
       },
     },

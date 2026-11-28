@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { docsList, getDocBySlug, getDocContent, getAdjacentDocs } from "@/data/docs";
-import DocArticleView from "@/components/docs/DocArticleView";
-import DocArticleSkeleton from "@/components/docs/DocArticleSkeleton";
+import ArticleView from "@/features/decs/components/ArticleView";
+import ArticleSkeleton from "@/features/decs/components/ArticleSkeleton";
 
 export function generateStaticParams() {
   return docsList.map((doc) => ({ slug: doc.slug }));
@@ -30,7 +30,7 @@ async function DocContent({ params }) {
   const { prevDoc, nextDoc } = getAdjacentDocs(slug);
 
   return (
-    <DocArticleView
+    <ArticleView
       doc={doc}
       content={content}
       prevDoc={prevDoc}
@@ -41,7 +41,7 @@ async function DocContent({ params }) {
 
 export default function DocArticlePage({ params }) {
   return (
-    <Suspense fallback={<DocArticleSkeleton />}>
+    <Suspense fallback={<ArticleSkeleton />}>
       <DocContent params={params} />
     </Suspense>
   );

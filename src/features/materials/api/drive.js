@@ -1,5 +1,6 @@
 import { google } from "googleapis";
 import { cacheLife, cacheTag } from "next/cache";
+import { PDFDocument } from "pdf-lib";
 
 const DRIVE_FOLDER_MIME = "application/vnd.google-apps.folder";
 const DRIVE_SHORTCUT_MIME = "application/vnd.google-apps.shortcut";
@@ -313,4 +314,45 @@ export async function getSummaries() {
   const data = await crawlDrive();
   console.log(`[Drive Crawler] Successfully crawled ${data.length} materials.`);
   return data;
+}
+
+export async function getSummaryById(driveId) {
+  const summaries = await getSummaries();
+  return summaries.find((item) => item.driveId === driveId) ?? null;
+}
+
+const MAX_PDF_BYTES_MB = 25;
+
+/**
+ * Fetches and caches the page count of a single PDF material for the details page.
+ * Returns null for non-PDFs, oversized files, or transient read errors.
+ */
+export async function getMaterialPageCount(driveId, mimeType, sizeMB) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("summaries", `material-pages-${driveId}`);
+
+  if (!driveId || !String(mimeType || "").toLowerCase().includes("pdf")) {
+    return null;
+  }
+
+  const parsedSize = Number(sizeMB);
+  if (Number.isFinite(parsedSize) && parsedSize > MAX_PDF_BYTES_MB) {
+    return null;
+  }
+
+  try {
+    const drive = getDriveClient();
+    const res = await drive.files.get(
+      { fileId: driveId, alt: "media", supportsAllDrives: true },
+      { responseType: "arraybuffer", timeout: 8000 }
+    );
+    const pdfDoc = await PDFDocument.load(res.data, {
+      ignoreEncryption: true,
+      updateMetadata: false,
+    });
+    return pdfDoc.getPageCount();
+  } catch {
+    return null;
+  }
 }

@@ -1,13 +1,21 @@
 "use client";
 
 import { useMemo } from "react";
-import { useMaterialsFilter, matchesScope } from "@/hooks/useMaterialsFilter";
-import MaterialCard from "@/components/materials/MaterialCard";
-import MaterialFilterBar from "@/components/materials/MaterialFilterBar";
-import MaterialFilterDrawer from "@/components/materials/MaterialFilterDrawer";
-import MaterialActiveChips from "@/components/materials/MaterialActiveChips";
-import MaterialEmptyState from "@/components/materials/MaterialEmptyState";
-import { FileStack } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  FileStack,
+  FolderSearch,
+  RotateCcw,
+  SearchX,
+} from "lucide-react";
+import { useMaterialsFilter, matchesScope } from "@/features/materials/hooks/useMaterialsFilter";
+import { Button } from "@/components/ui/button";
+import EmptyState from "@/components/shared/EmptyState";
+import Card from "./Card";
+import FilterBar from "./FilterBar";
+import FilterDrawer from "./FilterDrawer";
+import ActiveChips from "./ActiveChips";
 
 export default function MaterialsClient({ summaries = [] }) {
   const {
@@ -43,7 +51,7 @@ export default function MaterialsClient({ summaries = [] }) {
   return (
     <div className="flex-1 flex flex-col gap-4 sm:gap-5 w-full mt-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
-        <MaterialFilterBar
+        <FilterBar
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           onOpenDrawer={() => setIsDrawerOpen(true)}
@@ -73,7 +81,7 @@ export default function MaterialsClient({ summaries = [] }) {
         </div>
       </div>
 
-      <MaterialActiveChips
+      <ActiveChips
         filters={filters}
         searchQuery={searchQuery}
         onClearFilter={clearFilter}
@@ -81,7 +89,7 @@ export default function MaterialsClient({ summaries = [] }) {
         savedPreferences={savedPreferences}
       />
 
-      <MaterialFilterDrawer
+      <FilterDrawer
         isOpen={isDrawerOpen}
         onOpenChange={setIsDrawerOpen}
         filters={filters}
@@ -97,19 +105,50 @@ export default function MaterialsClient({ summaries = [] }) {
       />
 
       {filteredSummaries.length === 0 ? (
-        <MaterialEmptyState
-          type={hasActiveFilters ? "filter" : "empty"}
-          title={
-            !hasActiveFilters && isLevelEmpty
-              ? "لا توجد ملازم مضافة لهذا المستوى"
-              : undefined
-          }
-          onReset={resetAll}
-        />
+        !hasActiveFilters ? (
+          <EmptyState
+            icon={FolderSearch}
+            title={
+              isLevelEmpty
+                ? "لا توجد ملازم مضافة لهذا المستوى"
+                : "لا توجد ملازم مضافة بعد"
+            }
+            description="لم يتم رفع أي ملازم لهذا المستوى في Google Drive حتى الآن، وستظهر هنا تلقائياً فور إضافتها."
+            ariaLabel="حالة عدم وجود ملازم"
+            action={
+              <Button
+                render={<Link href="/" />}
+                size="sm"
+                icon={<ArrowRight />}
+                className="h-9 px-5 font-bold"
+              >
+                الرجوع
+              </Button>
+            }
+          />
+        ) : (
+          <EmptyState
+            icon={SearchX}
+            title="لا توجد نتائج مطابقة"
+            description="لم نجد ملازم تطابق معايير البحث الحالية. يمكنك تعديل كلمات البحث أو مسح الفلاتر."
+            ariaLabel="حالة عدم وجود نتائج"
+            action={
+              <Button
+                type="button"
+                size="sm"
+                icon={<RotateCcw />}
+                onClick={resetAll}
+                className="h-9 px-5 font-bold"
+              >
+                مسح الفلاتر
+              </Button>
+            }
+          />
+        )
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4">
           {filteredSummaries.map((file) => (
-            <MaterialCard
+            <Card
               key={`${file.major}-${file.level}-${file.semester}-${file.subject}-${file.instructor}-${file.driveId}`}
               file={file}
             />

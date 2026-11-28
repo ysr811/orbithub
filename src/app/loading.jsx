@@ -14,7 +14,7 @@ export default function Loading() {
         loading="eager"
         className="size-20 animate-spin object-contain select-none"
       />
-      <p className="font-cairo text-sm text-muted-foreground animate-pulse font-medium">
+      <p className="font-cairo animate-pulse font-medium">
         جاري الدخول إلى المدار...
       </p>
     </div>

@@ -132,10 +132,7 @@ function DialogDescription({ className, ...props }) {
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn(
-        "font-cairo text-sm sm:text-base text-muted-foreground leading-relaxed pt-1",
-        className
-      )}
+      className={cn("font-cairo text-base pt-1", className)}
       {...props}
     />
   );

@@ -40,6 +40,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Zero Fluff & No Redundant Confirmation:** Avoid gratuitous decorative icons (sparkles, stars, floating shapes) and redundant confirmation elements (e.g., re-displaying choices the user just picked). Keep cards confident, pure white, and distraction-free.
 - **Filter Ordering & Pre-filled Defaults:** In filter panels where broad academic scope (e.g. Level, Semester) is pre-configured or saved in local storage, place the most specific, frequently changed criteria first (e.g. Subject, Instructor) at the top, and position the pre-set defaults (Semester, Academic Year) at the bottom.
 
+## Architecture & Component Rules
+
+- **Feature-Based Modules (`src/features/`):** Keep `src/app/` strictly for Next.js routing (`page.jsx`, `layout.jsx`, `error.jsx`, `loading.jsx`, `not-found.jsx`, `api/`, `actions/`). Place domain logic, components, hooks, APIs, and utilities inside `src/features/<feature>/` (e.g., `src/features/materials/components/`, `src/features/materials/hooks/`, `src/features/materials/api/`, `src/features/materials/utils/`). NEVER mirror `app/` routes inside `src/components/`.
+- **Short, Context-Aware Naming:** Do not repeat the feature name in component filenames inside `src/features/<feature>/components/`. Use `Card.jsx`, `Skeleton.jsx`, `FilterBar.jsx`, `Client.jsx`, `DetailView.jsx` instead of `MaterialCard.jsx`, `MaterialSkeleton.jsx`, `MaterialFilterBar.jsx`.
+- **Shared Dynamic Components (DRY):** NEVER create feature-specific versions of generic UI states (e.g., `MaterialEmptyState.jsx`). Build and reuse generic, prop-driven components in `src/components/shared/` (such as `EmptyState.jsx` accepting `icon`, `title`, `description`, and `action`). Only move a component to `src/components/shared/` if it is used across 2 or more routes.
+
 ## Naming & Storage Conventions
 
 - **Clean & direct identifiers:** Do NOT prefix local storage keys, state variables, or internal constants with the project name (e.g., use `onboarding_completed`, `user_level`, `user_semester` instead of `orbithub_*`).

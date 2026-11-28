@@ -1,6 +1,6 @@
 export const MAJOR_OPTIONS = [
-  { value: "cs", label: "علوم الحاسوب (CS)" },
-  { value: "it", label: "تقنية المعلومات (IT)" },
+  { value: "cs", label: "علوم الحاسوب" },
+  { value: "it", label: "تقنية المعلومات" },
 ];
 
 export const DEFAULT_LEVELS = [1, 2, 3, 4];
@@ -101,16 +101,20 @@ export function cleanFileTitle(title) {
 
 export function getDriveUrls(driveId, mimeType) {
   const viewUrl = `https://drive.google.com/file/d/${driveId}/view`;
+  let previewUrl = `https://drive.google.com/file/d/${driveId}/preview`;
   const type = mimeType ? String(mimeType).toLowerCase() : "";
 
   let downloadUrl = `https://drive.google.com/uc?id=${driveId}&export=download`;
   if (type === "application/vnd.google-apps.document") {
+    previewUrl = `https://docs.google.com/document/d/${driveId}/preview`;
     downloadUrl = `https://docs.google.com/document/d/${driveId}/export?format=pdf`;
   } else if (type === "application/vnd.google-apps.presentation") {
+    previewUrl = `https://docs.google.com/presentation/d/${driveId}/preview`;
     downloadUrl = `https://docs.google.com/presentation/d/${driveId}/export/pdf`;
   } else if (type === "application/vnd.google-apps.spreadsheet") {
+    previewUrl = `https://docs.google.com/spreadsheets/d/${driveId}/preview`;
     downloadUrl = `https://docs.google.com/spreadsheets/d/${driveId}/export?format=xlsx`;
   }
 
-  return { viewUrl, downloadUrl };
+  return { viewUrl, previewUrl, downloadUrl };
 }

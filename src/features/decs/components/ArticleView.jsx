@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import MarkdownViewer from "@/components/docs/MarkdownViewer";
+import MarkdownViewer from "./MarkdownViewer";
 
 export default function DocArticleView({ doc, content, prevDoc, nextDoc }) {
   return (
