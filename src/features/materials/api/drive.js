@@ -209,6 +209,22 @@ function bytesToMB(bytes) {
   return mb < 0.01 ? "< 0.01" : mb.toFixed(2);
 }
 
+function mapDriveFile(file, meta) {
+  const isShortcut = file.mimeType === DRIVE_SHORTCUT_MIME;
+  const driveId = isShortcut ? file.shortcutDetails.targetId : file.id;
+  const mimeType = isShortcut
+    ? file.shortcutDetails?.targetMimeType || file.mimeType
+    : file.mimeType;
+
+  return {
+    driveId,
+    title: file.name,
+    ...meta,
+    mimeType,
+    sizeMB: bytesToMB(file.size),
+  };
+}
+
 async function crawlLevelFolder(drive, limit, levelFolder, major = "cs") {
   const level = extractNumber(levelFolder.name);
   if (level <= 0) return [];
@@ -235,29 +251,30 @@ async function crawlLevelFolder(drive, limit, levelFolder, major = "cs") {
           const instructorResults = await Promise.all(
             instructors.map(async (instructorFolder) => {
               const instructor = instructorFolder.name;
-              const files = await listFiles(drive, limit, instructorFolder.id);
+              const [directFiles, subFolders] = await Promise.all([
+                listFiles(drive, limit, instructorFolder.id),
+                listFolders(drive, limit, instructorFolder.id, true),
+              ]);
 
-              return files.map((file) => {
-                const isShortcut = file.mimeType === DRIVE_SHORTCUT_MIME;
-                const driveId = isShortcut
-                  ? file.shortcutDetails.targetId
-                  : file.id;
-                const mimeType = isShortcut
-                  ? file.shortcutDetails?.targetMimeType || file.mimeType
-                  : file.mimeType;
+              const baseMeta = { major, level, semester, subject, instructor };
+              const mappedMaterials = directFiles.map((file) =>
+                mapDriveFile(file, { ...baseMeta, category: "material" })
+              );
 
-                return {
-                  driveId,
-                  title: file.name,
-                  major,
-                  level,
-                  semester,
-                  subject,
-                  instructor,
-                  mimeType,
-                  sizeMB: bytesToMB(file.size),
-                };
-              });
+              const examsFolder = subFolders.find(
+                (f) => String(f.name || "").trim().toLowerCase() === "exams"
+              );
+
+              if (!examsFolder) {
+                return mappedMaterials;
+              }
+
+              const examFiles = await listFiles(drive, limit, examsFolder.id);
+              const mappedExams = examFiles.map((file) =>
+                mapDriveFile(file, { ...baseMeta, category: "exam" })
+              );
+
+              return [...mappedMaterials, ...mappedExams];
             })
           );
 

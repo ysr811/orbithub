@@ -1,56 +1,70 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+"use client";
 
-const PROBLEMS = [
-  {
-    problem: "الملفات ضائعة بين مجموعات الواتساب والتليجرام",
-    solution: "جمعنا كل الملازم في مكان واحد مرتب حسب التخصص والمستوى والمادة.",
-  },
-  {
-    problem: "لا تعرف أي نسخة هي الأحدث",
-    solution: "المندوبون يحدّثون الملفات باستمرار، فتجد دائماً النسخة المعتمدة.",
-  },
-  {
-    problem: "تضيع وقتك في البحث قبل كل اختبار",
-    solution: "بحث سريع بالمادة أو المدرّس يوصلك للملف في ثوانٍ.",
-  },
-];
+import { useEffect, useRef } from "react";
+import Image from "next/image";
 
 export default function About() {
+  const sectionRef = useRef(null);
+  const mediaRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let rafId = 0;
+
+    const updateParallax = () => {
+      rafId = 0;
+      if (!sectionRef.current || !mediaRef.current) return;
+
+      const rect = sectionRef.current.getBoundingClientRect();
+      const sectionCenter = rect.top + rect.height / 2;
+      const viewportCenter = window.innerHeight / 2;
+      const distanceFromCenter = sectionCenter - viewportCenter;
+      const offsetY = Math.max(-36, Math.min(36, distanceFromCenter * 0.08));
+
+      mediaRef.current.style.transform = `translate3d(0, ${offsetY.toFixed(2)}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    updateParallax();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="about-heading"
-      className="w-full max-w-6xl mx-auto flex flex-col gap-6"
+      className="relative -mx-4 sm:-mx-6 lg:-mx-8"
     >
-      <div className="flex flex-col gap-2">
-        <h2
-          id="about-heading"
-          className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight"
-        >
-          عن منصة نقطة
-        </h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
-          منصة يبنيها طلاب لطلاب كلية الحاسبات وتقنية المعلومات، لتصل إلى
-          ملازمك ومحاضراتك بسهولة.
-        </p>
-      </div>
+      <h2 id="about-heading" className="sr-only">
+        عن منصة نقطة
+      </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {PROBLEMS.map((item) => (
-          <Card key={item.problem} className="gap-3">
-            <CardHeader>
-              <span className="text-xs font-semibold text-muted-foreground">
-                المشكلة
-              </span>
-              <CardTitle className="leading-snug">{item.problem}</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-1">
-              <span className="text-xs font-semibold text-primary">الحل</span>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {item.solution}
-              </p>
-            </CardContent>
-          </Card>
-        ))}
+      <div ref={mediaRef} className="w-full will-change-transform">
+        <Image
+          src="/about.png"
+          alt="رفيقك في رحلتك الجامعية - عن منصة نقطة"
+          width={2000}
+          height={984}
+          sizes="100vw"
+          className="block w-full h-auto"
+        />
       </div>
     </section>
   );

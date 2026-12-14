@@ -30,6 +30,7 @@ export default function MaterialsClient({ summaries = [] }) {
     setSemester,
     setSubject,
     setInstructor,
+    setCategory,
     resetAll,
     options,
     filteredSummaries,
@@ -93,6 +94,7 @@ export default function MaterialsClient({ summaries = [] }) {
         setSemester={setSemester}
         setSubject={setSubject}
         setInstructor={setInstructor}
+        setCategory={setCategory}
         resetAll={resetAll}
         options={options}
         activeFilterCount={activeFilterCount}

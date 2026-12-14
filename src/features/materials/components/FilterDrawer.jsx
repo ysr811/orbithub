@@ -21,6 +21,12 @@ import {
 
 const ALL_MAJORS_OPTIONS = [{ value: "", label: "الكل" }, ...MAJOR_OPTIONS];
 
+const CATEGORY_OPTIONS = [
+  { value: "", label: "الكل" },
+  { value: "material", label: "ملزمة" },
+  { value: "exam", label: "اختبار" },
+];
+
 export default function MaterialFilterDrawer({
   isOpen,
   onOpenChange,
@@ -30,6 +36,7 @@ export default function MaterialFilterDrawer({
   setSemester,
   setSubject,
   setInstructor,
+  setCategory,
   resetAll,
   options,
   activeFilterCount,
@@ -52,6 +59,14 @@ export default function MaterialFilterDrawer({
         </DialogHeader>
 
         <div className="flex flex-col gap-4 sm:gap-5">
+          {/* 0. File Category */}
+          <RadioGroupField
+            label="نوع الملف"
+            value={filters.category}
+            onChange={setCategory}
+            options={CATEGORY_OPTIONS}
+          />
+
           {/* 1. Subject */}
           <SelectField
             variant="secondary"

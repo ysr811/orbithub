@@ -13,6 +13,7 @@ export const EMPTY_FILTERS = Object.freeze({
   semester: "",
   subject: "",
   instructor: "",
+  category: "",
 });
 
 function readJson(key) {
@@ -50,6 +51,7 @@ export function normalizeFilters(raw) {
     semester: raw?.semester ? String(raw.semester) : "",
     subject: raw?.subject ? String(raw.subject) : "",
     instructor: raw?.instructor ? String(raw.instructor) : "",
+    category: raw?.category ? String(raw.category).toLowerCase() : "",
   };
 }
 

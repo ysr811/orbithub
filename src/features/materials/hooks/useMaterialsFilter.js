@@ -141,6 +141,7 @@ export function useMaterialsFilter(summaries = []) {
       semester: resolvedSemester,
       subject: validSubject,
       instructor: validInstructor,
+      category: storedFilters.category || "",
     };
   }, [summaries, savedPreferences, storedFilters]);
 
@@ -173,16 +174,27 @@ export function useMaterialsFilter(summaries = []) {
     (v) => updateFilter("instructor", v),
     [updateFilter]
   );
+  const setCategory = useCallback(
+    (value) => {
+      saveMaterialsFilters({
+        ...filters,
+        category: String(value || "").toLowerCase(),
+      });
+    },
+    [filters]
+  );
 
   const clearFilter = useCallback(
     (key) => {
       if (key === "search") {
         setSearchQuery("");
+      } else if (key === "category") {
+        setCategory("");
       } else {
         updateFilter(key, "");
       }
     },
-    [updateFilter]
+    [setCategory, updateFilter]
   );
 
   const resetAll = useCallback(() => {
@@ -237,6 +249,12 @@ export function useMaterialsFilter(summaries = []) {
       if (!matchesScope(item, filters)) return false;
       if (filters.subject && item.subject !== filters.subject) return false;
       if (filters.instructor && item.instructor !== filters.instructor) return false;
+      if (
+        filters.category &&
+        (item.category || "material") !== filters.category
+      ) {
+        return false;
+      }
 
       if (deferredSearch) {
         const titleMatch = item.title?.toLowerCase().includes(deferredSearch);
@@ -258,6 +276,7 @@ export function useMaterialsFilter(summaries = []) {
     if (filters.semester && !savedPreferences.semester) count += 1;
     if (filters.subject) count += 1;
     if (filters.instructor) count += 1;
+    if (filters.category) count += 1;
     if (searchQuery.trim()) count += 1;
     return count;
   }, [filters, searchQuery, savedPreferences]);
@@ -273,6 +292,7 @@ export function useMaterialsFilter(summaries = []) {
     setSemester,
     setSubject,
     setInstructor,
+    setCategory,
     clearFilter,
     resetAll,
     options,
