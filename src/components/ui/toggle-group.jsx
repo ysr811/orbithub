@@ -50,7 +50,7 @@ function ToggleGroupItem({ className, ...props }) {
     <TogglePrimitive
       data-slot="toggle-group-item"
       className={cn(
-        "inline-flex items-center justify-center shrink-0 h-full min-w-9 md:min-w-7 px-2 md:px-1.5 rounded-md md:rounded-sm font-cairo text-xs md:text-sm font-semibold text-muted-foreground transition-colors duration-150 cursor-pointer outline-none select-none hover:text-foreground hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring/35 data-pressed:bg-primary data-pressed:text-primary-foreground data-pressed:hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "inline-flex items-center justify-center shrink-0 h-full min-w-9 md:min-w-7 px-2 md:px-1.5 rounded-md md:rounded-sm font-cairo text-xs md:text-sm font-semibold text-muted-foreground transition-colors duration-150 cursor-pointer outline-none select-none hover:text-foreground hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-pressed:bg-primary data-pressed:text-primary-foreground data-pressed:hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

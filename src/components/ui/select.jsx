@@ -8,13 +8,17 @@ import { buttonVariants } from "@/components/ui/button";
 
 const selectVariants = cva(
   [
-    "w-full appearance-none border border-border bg-card font-medium text-foreground font-cairo transition-all duration-150 cursor-pointer outline-none shadow-none",
-    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35",
+    "w-full appearance-none border border-border font-medium text-foreground font-cairo transition-all duration-150 cursor-pointer outline-none shadow-none",
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
     "disabled:cursor-not-allowed disabled:opacity-40 disabled:bg-muted/40",
     "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
   ].join(" "),
   {
     variants: {
+      variant: {
+        default: "bg-card",
+        secondary: "bg-muted/60 hover:bg-muted/80",
+      },
       size: {
         sm: "h-9 md:h-8 rounded-lg md:rounded-md ps-3 pe-9 py-1.5 text-xs",
         default:
@@ -23,6 +27,7 @@ const selectVariants = cva(
       },
     },
     defaultVariants: {
+      variant: "default",
       size: "default",
     },
   }
@@ -35,6 +40,7 @@ const selectVariants = cva(
 function Select({
   className,
   containerClassName,
+  variant = "default",
   size = "default",
   disabled,
   children,
@@ -45,7 +51,7 @@ function Select({
       <select
         disabled={disabled}
         data-slot="select"
-        className={cn(selectVariants({ size }), className)}
+        className={cn(selectVariants({ variant, size }), className)}
         {...props}
       >
         {children}
@@ -70,6 +76,7 @@ function SelectField({
   helperText,
   error,
   placeholder,
+  variant = "default",
   size = "default",
   className,
   id,
@@ -97,6 +104,7 @@ function SelectField({
 
       <Select
         id={selectId}
+        variant={variant}
         size={size}
         value={value}
         onChange={(e) => onChange?.(e.target.value)}
@@ -164,7 +172,7 @@ function IconSelect({
       <div
         className={cn(
           buttonVariants({ variant, size }),
-          "pointer-events-none peer-hover:bg-muted peer-active:scale-[0.98] peer-focus-visible:border-ring peer-focus-visible:ring-2 peer-focus-visible:ring-ring/35 peer-disabled:opacity-50"
+          "pointer-events-none peer-hover:bg-muted peer-active:scale-[0.98] peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-disabled:opacity-50"
         )}
         aria-hidden="true"
       >

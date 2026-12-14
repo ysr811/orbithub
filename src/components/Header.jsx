@@ -106,15 +106,15 @@ export default function Header() {
           : "border-b border-transparent shadow-none"
       )}
     >
-      <div className="h-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="h-full flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-4">
         {/* Logo */}
         <Link
           href="/"
-          className="justify-self-start flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/35"
+          className="justify-self-end md:justify-self-start flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/35"
         >
           <Image
             src="/logo/text-logo-dark-rtl.svg"
-            alt="Orbit Logo"
+            alt="Nqta Logo"
             width={120}
             height={36}
             loading="eager"
@@ -125,7 +125,7 @@ export default function Header() {
           />
           <Image
             src="/logo/logo-hub.svg"
-            alt="Orbit Logo"
+            alt="Nqta Logo"
             width={120}
             height={36}
             loading="eager"
@@ -139,7 +139,7 @@ export default function Header() {
         {/* Navigation Links - Medium & Large Screens */}
         <nav
           aria-label="التنقل الرئيسي"
-          className="hidden md:flex justify-self-center items-center justify-center gap-8 text-sm font-cairo whitespace-nowrap"
+          className="hidden md:flex justify-self-center items-center justify-center gap-8 text-sm whitespace-nowrap"
         >
           {navLinks.map((link) => (
             <Link
@@ -157,7 +157,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center justify-self-end gap-3 md:gap-2">
+        <div className="flex items-center justify-self-start md:justify-self-end gap-3 md:gap-2">
           <Button
             type="button"
             variant="ghost"

@@ -9,6 +9,7 @@ export default function MaterialFilterBar({
   searchQuery,
   setSearchQuery,
   onOpenDrawer,
+  activeFilterCount = 0,
   isSearching = false,
   viewMode = "grid",
   setViewMode,
@@ -39,11 +40,19 @@ export default function MaterialFilterBar({
           variant="outline"
           size="default"
           onClick={onOpenDrawer}
-          className="px-3.5 sm:px-4 shrink-0"
+          className="relative overflow-visible px-3.5 sm:px-4 shrink-0"
           aria-label="فتح خيارات التصفية"
         >
           <Funnel className="size-4 text-primary" />
           <span className="font-cairo text-xs sm:text-sm">فلتر</span>
+          {activeFilterCount > 0 && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-xs bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center leading-none"
+            >
+              {activeFilterCount}
+            </span>
+          )}
         </Button>
 
         {setViewMode && (

@@ -16,7 +16,6 @@ import EmptyState from "@/components/shared/EmptyState";
 import Card from "./Card";
 import FilterBar from "./FilterBar";
 import FilterDrawer from "./FilterDrawer";
-import ActiveChips from "./ActiveChips";
 
 export default function MaterialsClient({ summaries = [] }) {
   const [viewMode, setViewMode] = useState("grid");
@@ -31,7 +30,6 @@ export default function MaterialsClient({ summaries = [] }) {
     setSemester,
     setSubject,
     setInstructor,
-    clearFilter,
     resetAll,
     options,
     filteredSummaries,
@@ -57,6 +55,7 @@ export default function MaterialsClient({ summaries = [] }) {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           onOpenDrawer={() => setIsDrawerOpen(true)}
+          activeFilterCount={activeFilterCount}
           isSearching={isSearching}
           viewMode={viewMode}
           setViewMode={setViewMode}
@@ -84,14 +83,6 @@ export default function MaterialsClient({ summaries = [] }) {
           </span>
         </div>
       </div>
-
-      <ActiveChips
-        filters={filters}
-        searchQuery={searchQuery}
-        onClearFilter={clearFilter}
-        onResetAll={resetAll}
-        savedPreferences={savedPreferences}
-      />
 
       <FilterDrawer
         isOpen={isDrawerOpen}

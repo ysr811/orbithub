@@ -19,10 +19,7 @@ import {
   getShortSemesterLabel,
 } from "@/lib/academics";
 
-const ALL_MAJORS_OPTIONS = [
-  { value: "", label: "الكل" },
-  ...MAJOR_OPTIONS,
-];
+const ALL_MAJORS_OPTIONS = [{ value: "", label: "الكل" }, ...MAJOR_OPTIONS];
 
 export default function MaterialFilterDrawer({
   isOpen,
@@ -51,15 +48,13 @@ export default function MaterialFilterDrawer({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <div className="flex items-center gap-2.5">
-            <FunnelPlus className="size-4 text-primary" />
-            <DialogTitle>فلتر الملازم</DialogTitle>
-          </div>
+          <DialogTitle>فلتر الملازم</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-col gap-4 sm:gap-5">
           {/* 1. Subject */}
           <SelectField
+            variant="secondary"
             label="المادة الدراسية"
             value={filters.subject}
             onChange={setSubject}
@@ -74,6 +69,7 @@ export default function MaterialFilterDrawer({
 
           {/* 2. Instructor */}
           <SelectField
+            variant="secondary"
             label="الدكتور / الأستاذ"
             value={filters.instructor}
             onChange={setInstructor}

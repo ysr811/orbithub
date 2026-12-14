@@ -26,7 +26,7 @@ export default function About() {
           id="about-heading"
           className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight"
         >
-          عن Nqta
+          عن منصة نقطة
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground max-w-2xl leading-relaxed">
           منصة يبنيها طلاب لطلاب كلية الحاسبات وتقنية المعلومات، لتصل إلى
