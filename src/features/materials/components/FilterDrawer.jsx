@@ -10,6 +10,7 @@ import {
 import { FunnelPlus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/select";
+import { RadioGroupField } from "@/components/ui/radio-group";
 import {
   MAJOR_OPTIONS,
   DEFAULT_LEVELS,
@@ -19,7 +20,7 @@ import {
 } from "@/lib/academics";
 
 const ALL_MAJORS_OPTIONS = [
-  { value: "", label: "جميع التخصصات" },
+  { value: "", label: "الكل" },
   ...MAJOR_OPTIONS,
 ];
 
@@ -87,7 +88,7 @@ export default function MaterialFilterDrawer({
 
           {/* 3. Academic Major (hidden when saved in user preferences) */}
           {!hasSavedMajor && (
-            <SelectField
+            <RadioGroupField
               label="التخصص الأكاديمي"
               value={filters.major}
               onChange={setMajor}
@@ -97,12 +98,12 @@ export default function MaterialFilterDrawer({
 
           {/* 4. Semester (hidden when saved in user preferences) */}
           {!hasSavedSemester && (
-            <SelectField
+            <RadioGroupField
               label="الترم الدراسي"
               value={filters.semester}
               onChange={setSemester}
               options={[
-                { value: "", label: "جميع الفصول الدراسية" },
+                { value: "", label: "الكل" },
                 ...availableSemesters.map((sem) => ({
                   value: String(sem),
                   label: getShortSemesterLabel(sem),
@@ -113,12 +114,12 @@ export default function MaterialFilterDrawer({
 
           {/* 5. Academic Level (hidden when saved in user preferences) */}
           {!hasSavedLevel && (
-            <SelectField
+            <RadioGroupField
               label="المستوى الدراسي"
               value={filters.level}
               onChange={setLevel}
               options={[
-                { value: "", label: "جميع المستويات" },
+                { value: "", label: "الكل" },
                 ...availableLevels.map((lvl) => ({
                   value: String(lvl),
                   label: getShortLevelLabel(lvl),
@@ -133,7 +134,6 @@ export default function MaterialFilterDrawer({
             type="button"
             variant="default"
             onClick={() => onOpenChange(false)}
-            size="sm"
           >
             تطبيق
           </Button>
@@ -143,9 +143,8 @@ export default function MaterialFilterDrawer({
               type="button"
               variant="ghost"
               onClick={resetAll}
-              size="sm"
+              icon={<RotateCcw />}
             >
-              <RotateCcw className="size-3.5" />
               مسح الفلاتر
             </Button>
           )}

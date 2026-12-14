@@ -55,14 +55,14 @@ export default function MarkdownViewer({ content }) {
           ),
           li: ({ children }) => <li>{children}</li>,
           blockquote: ({ children }) => (
-            <blockquote className="bg-yellow-100/50 py-3 px-4 rounded-lg my-5 text-foreground/90 font-medium">
+            <blockquote className="bg-muted/50 p-4 rounded-xl my-5 border border-border/50 text-foreground/90 font-medium">
               {children}
             </blockquote>
           ),
           pre: ({ children, ...props }) => (
             <pre
               dir="ltr"
-              className="rounded-2xl bg-card border border-border p-4 overflow-x-auto text-xs sm:text-sm font-mono my-5 text-foreground shadow-2xs"
+              className="rounded-2xl bg-card border border-border p-4 overflow-x-auto text-xs sm:text-sm font-mono my-5 text-foreground shadow-none"
               {...props}
             >
               {children}
@@ -78,7 +78,7 @@ export default function MarkdownViewer({ content }) {
               return (
                 <code
                   dir="ltr"
-                  className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs text-primary font-semibold border border-border/60 mx-0.5 inline-block align-baseline"
+                  className="rounded-xs bg-muted px-1.5 py-0.5 font-mono text-xs text-primary font-semibold border border-border/60 mx-0.5 inline-block align-baseline"
                   {...props}
                 >
                   {children}
@@ -92,7 +92,7 @@ export default function MarkdownViewer({ content }) {
             );
           },
           table: ({ children }) => (
-            <div className="w-full overflow-x-auto my-6 rounded-xl bg-card">
+            <div className="w-full overflow-x-auto my-6 rounded-xl border border-border bg-card">
               <table className="w-full text-right text-xs sm:text-sm">
                 {children}
               </table>
@@ -125,7 +125,7 @@ export default function MarkdownViewer({ content }) {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 my-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs sm:text-sm transition-all no-underline cursor-pointer"
+                  className="inline-flex items-center gap-2 h-11 md:h-9 px-4 my-2 rounded-xl md:rounded-lg bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs sm:text-sm transition-all no-underline cursor-pointer"
                 >
                   <MessageCircle className="size-4 shrink-0" />
                   <span>{children}</span>

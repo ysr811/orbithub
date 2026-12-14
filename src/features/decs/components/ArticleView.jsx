@@ -9,7 +9,6 @@ export default function DocArticleView({ doc, content, prevDoc, nextDoc }) {
       <div className="flex items-center justify-between gap-2 pb-3">
         <Button
           variant="ghost"
-          size="sm"
           icon={<ArrowRight />}
           render={<Link href="/decs" />}
         >
@@ -26,10 +25,11 @@ export default function DocArticleView({ doc, content, prevDoc, nextDoc }) {
       <MarkdownViewer content={content} />
 
       {(prevDoc || nextDoc) && (
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 my-4 h-12 lg:h-32 ">
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 my-4">
           {prevDoc ? (
             <Button
-              className="w-full"
+              size="lg"
+              className="w-full min-w-0"
               variant="outline"
               icon={<ArrowRight className="shrink-0" />}
               render={<Link href={`/decs/${prevDoc.slug}`} />}
@@ -42,7 +42,8 @@ export default function DocArticleView({ doc, content, prevDoc, nextDoc }) {
 
           {nextDoc && (
             <Button
-              className="w-full"
+              size="lg"
+              className="w-full min-w-0"
               variant="outline"
               icon={<ArrowLeft className="shrink-0" />}
               iconPosition="end"

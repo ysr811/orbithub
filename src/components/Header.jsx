@@ -92,35 +92,36 @@ export default function Header() {
     isPreferencesOpen ||
     isMobileMenuOpen ||
     (isCurrentPath ? scrollState.visible : true);
-
-  const activeHref =
-    navLinks.find((link) => pathname === link.href)?.href ??
-    navLinks.find(
-      (link) => link.href !== "/" && pathname?.startsWith(link.href)
-    )?.href ??
-    "";
+  const isTransparentHero = pathname === "/" && !isScrolled;
 
   return (
     <header
       dir="rtl"
       className={cn(
-        "sticky top-0 z-50 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 transition-all duration-300 ease-in-out bg-background",
+        "sticky top-0 z-50 h-16 sm:h-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 transition-all duration-300 ease-in-out",
+        isTransparentHero ? "bg-transparent" : "bg-background",
         isVisible ? "translate-y-0" : "-translate-y-full",
         isScrolled
-          ? "border-b border-border/50 shadow-2xs"
+          ? "border-b border-border/70 shadow-none"
           : "border-b border-transparent shadow-none"
       )}
     >
-      <div className="relative h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="h-full grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center">
+        <Link
+          href="/"
+          className="justify-self-start flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/35"
+        >
           <Image
-            src="/logo/text-logo-hub.svg"
+            src="/logo/text-logo-dark-rtl.svg"
             alt="Orbit Logo"
             width={120}
             height={36}
             loading="eager"
-            className="h-8 w-auto object-contain lg:block hidden"
+            className={cn(
+              "h-8 w-auto object-contain lg:block hidden transition-all duration-300",
+              isTransparentHero && "brightness-0 invert"
+            )}
           />
           <Image
             src="/logo/logo-hub.svg"
@@ -128,35 +129,43 @@ export default function Header() {
             width={120}
             height={36}
             loading="eager"
-            className="h-8 w-auto object-contain lg:hidden block"
+            className={cn(
+              "h-8 w-auto object-contain lg:hidden block transition-all duration-300",
+              isTransparentHero && "brightness-0 invert"
+            )}
           />
         </Link>
 
         {/* Navigation Links - Medium & Large Screens */}
-        <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8 text-sm font-cairo">
-          {navLinks.map((link) => {
-            const isActive = link.href === activeHref;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "transition-colors font-medium hover:text-primary",
-                  isActive ? "text-primary font-bold" : "text-foreground/80"
-                )}
-              >
-                {link.name}
-              </Link>
-            );
-          })}
+        <nav
+          aria-label="التنقل الرئيسي"
+          className="hidden md:flex justify-self-center items-center justify-center gap-8 text-sm font-cairo whitespace-nowrap"
+        >
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "transition-colors font-medium",
+                isTransparentHero
+                  ? "text-white/85 hover:text-white"
+                  : "text-foreground/80 hover:text-primary"
+              )}
+            >
+              {link.name}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3 md:gap-2">
+        <div className="flex items-center justify-self-end gap-3 md:gap-2">
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            className="hidden md:inline-flex"
+            className={cn(
+              "hidden md:inline-flex",
+              isTransparentHero && "text-white hover:bg-white/15 hover:text-white"
+            )}
             onClick={() => setIsPreferencesOpen(true)}
             title="تحديد أو تغيير مستواك الدراسي"
             aria-label="تحديد أو تغيير مستواك الدراسي"
@@ -164,7 +173,14 @@ export default function Header() {
             <SlidersHorizontal strokeWidth={2} />
           </Button>
 
-          <Button className="hidden lg:flex" render={<Link href="/materials" />} size="sm">
+          <Button
+            className={cn(
+              "hidden lg:flex",
+              isTransparentHero && "bg-white text-slate-950 hover:bg-white/90"
+            )}
+            render={<Link href="/materials" />}
+            size="default"
+          >
             تصفح الملازم
           </Button>
 
@@ -173,7 +189,11 @@ export default function Header() {
             type="button"
             variant="default"
             size="icon"
-            className="md:hidden"
+            className={cn(
+              "md:hidden",
+              isTransparentHero &&
+                "bg-white/15 text-white border-white/25 hover:bg-white/25"
+            )}
             onClick={() => setIsMobileMenuOpen(true)}
             aria-label="فتح قائمة التنقل"
             aria-expanded={isMobileMenuOpen}
@@ -187,7 +207,7 @@ export default function Header() {
       <Dialog open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
         <DialogContent
           dir="rtl"
-          className="md:hidden max-w-sm gap-4 p-6"
+          className="md:hidden max-w-sm gap-4 p-6 sm:p-6"
         >
           <DialogHeader>
             <DialogTitle className="text-lg">القائمة</DialogTitle>
@@ -195,21 +215,15 @@ export default function Header() {
 
           <nav aria-label="التنقل الرئيسي" className="flex flex-col gap-1.5">
             {navLinks.map((link) => {
-              const isActive = link.href === activeHref;
               const Icon = link.icon;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(
-                    "flex items-center gap-3 min-h-12 px-4 py-3 rounded-2xl font-cairo text-base transition-colors",
-                    isActive
-                      ? "bg-primary/10 text-primary font-bold"
-                      : "text-foreground/80 font-medium hover:bg-muted hover:text-foreground"
-                  )}
+                  className="flex items-center gap-3 min-h-11 px-4 py-3 rounded-xl font-cairo text-base font-medium text-foreground/80 hover:bg-muted hover:text-foreground transition-colors"
                 >
-                  <Icon className="size-5 shrink-0" strokeWidth={isActive ? 2.25 : 1.75} />
+                  <Icon className="size-5 shrink-0" strokeWidth={1.75} />
                   <span>{link.name}</span>
                 </Link>
               );

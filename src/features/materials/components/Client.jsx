@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useMaterialsFilter, matchesScope } from "@/features/materials/hooks/useMaterialsFilter";
 import { Button } from "@/components/ui/button";
+import { Card as UiCard } from "@/components/ui/card";
 import EmptyState from "@/components/shared/EmptyState";
 import Card from "./Card";
 import FilterBar from "./FilterBar";
@@ -18,6 +19,7 @@ import FilterDrawer from "./FilterDrawer";
 import ActiveChips from "./ActiveChips";
 
 export default function MaterialsClient({ summaries = [] }) {
+  const [viewMode, setViewMode] = useState("grid");
   const {
     filters,
     searchQuery,
@@ -56,6 +58,8 @@ export default function MaterialsClient({ summaries = [] }) {
           setSearchQuery={setSearchQuery}
           onOpenDrawer={() => setIsDrawerOpen(true)}
           isSearching={isSearching}
+          viewMode={viewMode}
+          setViewMode={setViewMode}
         />
 
         <div className="lg:flex items-center gap-1.5 text-xs text-muted-foreground font-medium shrink-0 pt-0.5 sm:pt-0 hidden">
@@ -118,9 +122,7 @@ export default function MaterialsClient({ summaries = [] }) {
             action={
               <Button
                 render={<Link href="/" />}
-                size="sm"
                 icon={<ArrowRight />}
-                className="h-9 px-5 font-bold"
               >
                 الرجوع
               </Button>
@@ -135,22 +137,31 @@ export default function MaterialsClient({ summaries = [] }) {
             action={
               <Button
                 type="button"
-                size="sm"
                 icon={<RotateCcw />}
                 onClick={resetAll}
-                className="h-9 px-5 font-bold"
               >
                 مسح الفلاتر
               </Button>
             }
           />
         )
+      ) : viewMode === "list" ? (
+        <UiCard padding="none" className="gap-0 divide-y divide-border/60">
+          {filteredSummaries.map((file) => (
+            <Card
+              key={`${file.major}-${file.level}-${file.semester}-${file.subject}-${file.instructor}-${file.driveId}`}
+              file={file}
+              viewMode="list"
+            />
+          ))}
+        </UiCard>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3.5 sm:gap-4">
           {filteredSummaries.map((file) => (
             <Card
               key={`${file.major}-${file.level}-${file.semester}-${file.subject}-${file.instructor}-${file.driveId}`}
               file={file}
+              viewMode="grid"
             />
           ))}
         </div>

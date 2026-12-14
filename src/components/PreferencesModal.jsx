@@ -11,7 +11,7 @@ import {
   DialogImage,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { SelectField } from "@/components/ui/select";
+import { RadioGroupField } from "@/components/ui/radio-group";
 import {
   MAJOR_OPTIONS,
   LEVEL_OPTIONS,
@@ -103,28 +103,25 @@ function PreferencesModalBody({ initialStep, onClose, onDismiss }) {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="flex flex-col gap-4 sm:gap-5 py-1">
-          <SelectField
+        <div className="flex flex-col gap-4 sm:gap-5">
+          <RadioGroupField
             label="التخصص الأكاديمي"
             value={major}
             onChange={setMajor}
-            placeholder="اختر التخصص الأكاديمي"
             options={MAJOR_OPTIONS}
           />
 
-          <SelectField
+          <RadioGroupField
             label="المستوى الدراسي"
             value={level}
             onChange={setLevel}
-            placeholder="اختر المستوى الدراسي"
             options={LEVEL_OPTIONS}
           />
 
-          <SelectField
+          <RadioGroupField
             label="الترم الدراسي"
             value={semester}
             onChange={setSemester}
-            placeholder="اختر الترم الدراسي"
             options={SEMESTER_OPTIONS}
           />
         </div>

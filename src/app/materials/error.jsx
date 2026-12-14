@@ -15,10 +15,8 @@ export default function MaterialsError({ reset }) {
       action={
         <Button
           type="button"
-          size="sm"
           icon={<RotateCcw />}
           onClick={() => reset()}
-          className="px-5 font-bold"
         >
           إعادة المحاولة
         </Button>

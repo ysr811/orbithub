@@ -102,7 +102,7 @@ export default function MaterialActiveChips({
         variant="ghost"
         size="xs"
         onClick={onResetAll}
-        className="text-xs text-destructive hover:text-destructive hover:bg-destructive/10 font-bold gap-1 h-7 md:h-7 px-2.5 rounded-full"
+        className="relative h-7 md:h-6 px-2.5 text-xs text-destructive hover:text-destructive hover:bg-destructive/10 font-bold gap-1 after:absolute after:-inset-y-2 after:inset-x-0 after:content-['']"
       >
         <RotateCcw className="size-3" />
         مسح الكل
@@ -115,7 +115,7 @@ export default function MaterialActiveChips({
             key={chip.id}
             variant="secondary"
             size="lg"
-            className="shrink-0"
+            className="shrink-0 overflow-visible"
           >
             <Icon className="size-3 text-primary shrink-0" />
             <span className="max-w-45 sm:max-w-xs truncate" title={chip.title}>
@@ -127,7 +127,7 @@ export default function MaterialActiveChips({
               size="icon-xs"
               onClick={() => onClearFilter(chip.key)}
               aria-label={chip.ariaLabel}
-              className="relative size-4 md:size-4 -mr-0.5 ml-0.5 rounded-full p-0 text-muted-foreground hover:text-foreground hover:bg-muted after:absolute after:-inset-2 after:content-['']"
+              className="relative size-4 md:size-4 -me-0.5 ms-0.5 rounded-xs md:rounded-xs p-0 text-muted-foreground hover:text-destructive hover:bg-destructive/15 transition-colors after:absolute after:-inset-3 md:after:-inset-1 after:content-['']"
             >
               <X className="size-3" />
             </Button>

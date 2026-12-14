@@ -48,7 +48,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Naming & Storage Conventions
 
-- **Clean & direct identifiers:** Do NOT prefix local storage keys, state variables, or internal constants with the project name (e.g., use `onboarding_completed`, `user_level`, `user_semester` instead of `orbithub_*`).
+- **Clean & direct identifiers:** Do NOT prefix local storage keys, state variables, or internal constants with the project name (e.g., use `onboarding_completed`, `user_level`, `user_semester` instead of `Nqta_*`).
 
 ## Skill Creation Blueprint
 

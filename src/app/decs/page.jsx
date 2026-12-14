@@ -2,7 +2,7 @@ import { docsList } from "@/data/docs";
 import Card from "@/features/decs/components/Card";
 
 export const metadata = {
-  title: "المقالات والأدلة | OrbitHub",
+  title: "المقالات والأدلة | Nqta",
   description:
     "دليل ومقالات منصة Orbit Hub لطلاب كلية الحاسبات وتقنية المعلومات في جامعة حضرموت.",
 };

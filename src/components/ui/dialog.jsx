@@ -48,7 +48,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 flex flex-col h-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-3rem)] sm:w-full sm:max-w-xl md:max-w-2xl -translate-x-1/2 -translate-y-1/2 gap-5 sm:gap-6 overflow-y-auto rounded-3xl bg-white p-6 sm:p-8 md:p-9 font-cairo text-foreground shadow-none border-none duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 flex flex-col h-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-3rem)] sm:w-full sm:max-w-xl md:max-w-2xl -translate-x-1/2 -translate-y-1/2 gap-5 sm:gap-6 overflow-y-auto rounded-3xl bg-card border border-border p-6 sm:p-8 md:p-9 font-cairo text-foreground shadow-none duration-150 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         {...props}
@@ -63,7 +63,7 @@ function DialogContent({
                 variant="ghost"
                 size="icon-sm"
                 aria-label="إغلاق النافذة"
-                className="absolute top-4 inset-e-4 z-20 border-none bg-white/30 hover:bg-muted text-foreground"
+                className="absolute top-4 inset-e-4 z-20 border-none bg-card/80 backdrop-blur-xs hover:bg-muted text-foreground"
               />
             }
           >
@@ -105,7 +105,7 @@ function DialogFooter({
       {showCloseButton && (
         <DialogPrimitive.Close
           render={
-            <Button variant="outline" size="sm" className="px-5 rounded-xl" />
+            <Button variant="outline" size="default" />
           }
         >
           إغلاق

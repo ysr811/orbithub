@@ -1,7 +1,7 @@
 function SkeletonCard() {
   return (
     <div
-      className="h-40 rounded-3xl bg-muted/50 skeleton-shimmer"
+      className="h-40 rounded-2xl bg-muted/50 skeleton-shimmer"
       aria-hidden="true"
     />
   );
@@ -24,7 +24,11 @@ export default function MaterialSkeleton({
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4"
           aria-hidden="true"
         >
-          <div className="h-11 w-full sm:max-w-md md:max-w-lg rounded-3xl bg-muted skeleton-shimmer" />
+          <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:max-w-md md:max-w-lg">
+            <div className="h-11 md:h-9 flex-1 rounded-xl md:rounded-lg bg-muted skeleton-shimmer" />
+            <div className="h-11 md:h-9 w-20 rounded-xl md:rounded-lg bg-muted skeleton-shimmer shrink-0" />
+            <div className="h-11 md:h-9 w-20 md:w-16 rounded-xl md:rounded-lg bg-muted skeleton-shimmer shrink-0" />
+          </div>
         </div>
       )}
 

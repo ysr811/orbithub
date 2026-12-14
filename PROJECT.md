@@ -1,4 +1,4 @@
-# Project: OrbitHub Materials Page Redesign
+# Project: Nqta Materials Page Redesign
 
 ## Architecture
 - **Framework & Runtime**: Next.js 16.4.5 (Turbopack, cacheComponents, partialPrefetching), React 19.3.0, Node.js.
@@ -9,7 +9,7 @@
   - `src/components/MaterialsClient.jsx`: Client Component (`"use client"`). Hosts interactive search, cascading filter state via `useMaterialsFilter`, mobile drawer, and material card grid.
   - Subcomponents located under `src/components/materials/`: `MaterialCard.jsx`, `MaterialFilterBar.jsx`, `MaterialFilterDrawer.jsx`, `MaterialActiveChips.jsx`, `MaterialSkeleton.jsx`, `MaterialEmptyState.jsx`.
 - **Backend Data Layer**:
-  - `src/lib/drive.js`: Google Drive API v3 via Service Account. 5-tier concurrent tree crawler (Level -> Semester -> Subject -> Instructor -> Files). Cached via `unstable_cache` (`revalidate: 3600`, tag `summaries`, key `["orbithub-summaries-v2"]`).
+  - `src/lib/drive.js`: Google Drive API v3 via Service Account. 5-tier concurrent tree crawler (Level -> Semester -> Subject -> Instructor -> Files). Cached via `unstable_cache` (`revalidate: 3600`, tag `summaries`, key `["Nqta-summaries-v2"]`).
   - `src/app/api/revalidate/route.js`: `POST /api/revalidate` with `secret` calling `revalidateTag("summaries")`.
 - **Scope Restriction**: All modifications strictly confined to `src/app/materials/` and materials-specific components under `src/components/`. Global layout, homepage, and unrelated routes remain completely untouched.
 

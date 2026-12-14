@@ -7,11 +7,11 @@ export default function MaterialDetailSkeleton() {
     >
       <span className="sr-only">جاري تحميل تفاصيل الملزمة...</span>
 
-      <div className="flex items-center justify-between gap-3" aria-hidden="true">
-        <div className="h-9 w-32 rounded-xl bg-muted skeleton-shimmer" />
+      <div className="flex flex-wrap items-center justify-between gap-2" aria-hidden="true">
+        <div className="h-11 md:h-9 w-32 rounded-xl md:rounded-lg bg-muted skeleton-shimmer" />
         <div className="flex items-center gap-2">
-          <div className="h-9 w-28 rounded-xl bg-muted skeleton-shimmer" />
-          <div className="h-9 w-24 rounded-xl bg-muted skeleton-shimmer" />
+          <div className="h-11 md:h-9 w-28 rounded-xl md:rounded-lg bg-muted skeleton-shimmer" />
+          <div className="h-11 md:h-9 w-24 rounded-xl md:rounded-lg bg-muted skeleton-shimmer" />
         </div>
       </div>
 
@@ -19,12 +19,12 @@ export default function MaterialDetailSkeleton() {
         className="flex flex-col gap-2 pb-4 border-b border-border/60"
         aria-hidden="true"
       >
-        <div className="h-7 w-2/3 rounded-xl bg-muted skeleton-shimmer" />
-        <div className="h-4 w-1/2 rounded-full bg-muted/60 skeleton-shimmer" />
+        <div className="h-7 w-2/3 rounded-lg bg-muted skeleton-shimmer" />
+        <div className="h-4 w-1/2 rounded-xs bg-muted/60 skeleton-shimmer" />
       </div>
 
       <div
-        className="w-full h-[70dvh] min-h-[480px] lg:h-[78dvh] rounded-3xl bg-muted/50 skeleton-shimmer"
+        className="w-full h-[70dvh] min-h-[480px] lg:h-[78dvh] rounded-2xl bg-muted/50 skeleton-shimmer"
         aria-hidden="true"
       />
     </div>

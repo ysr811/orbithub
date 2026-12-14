@@ -19,7 +19,7 @@ function Tabs({ className, orientation = "horizontal", ...props }) {
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list inline-flex w-fit max-w-full overflow-x-auto items-center justify-start sm:justify-center rounded-xl p-1 text-muted-foreground font-cairo border border-border/50 bg-muted/60 group-data-horizontal/tabs:h-11 md:group-data-horizontal/tabs:h-10 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
+  "group/tabs-list inline-flex w-fit max-w-full overflow-x-auto items-center justify-start sm:justify-center rounded-xl md:rounded-lg p-[3px] text-muted-foreground font-cairo border border-border bg-muted/60 group-data-horizontal/tabs:h-11 md:group-data-horizontal/tabs:h-9 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
   {
     variants: {
       variant: {
@@ -49,11 +49,11 @@ function TabsTrigger({ className, ...props }) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex h-full flex-1 shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs md:text-sm font-semibold font-cairo whitespace-nowrap text-muted-foreground transition-all duration-150 cursor-pointer outline-none select-none",
+        "relative inline-flex h-full flex-1 shrink-0 items-center justify-center gap-1.5 border border-transparent rounded-md md:rounded-sm px-3 py-1 text-xs md:text-sm font-semibold font-cairo whitespace-nowrap text-muted-foreground transition-all duration-150 cursor-pointer outline-none select-none",
         "hover:text-foreground hover:bg-card/50",
-        "focus-visible:ring-2 focus-visible:ring-primary/40",
+        "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35",
         "disabled:pointer-events-none disabled:opacity-40",
-        "data-[active]:bg-card data-[active]:text-foreground data-[active]:shadow-sm data-[active]:border data-[active]:border-border/60",
+        "data-[active]:bg-card data-[active]:text-foreground data-[active]:border data-[active]:border-border data-[active]:shadow-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}

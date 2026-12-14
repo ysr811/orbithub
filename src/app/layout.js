@@ -15,25 +15,25 @@ const museoModerno = MuseoModerno({
   preload: false,
 });
 
-const siteTitle = "OrbitHub | كلية الحاسبات وتقنية المعلومات";
+const siteTitle = "Nqta | كلية الحاسبات وتقنية المعلومات";
 const siteDescription =
   "بوابة طلاب كلية الحاسبات وتقنية المعلومات - المقررات والملازم الدراسية في مكان واحد.";
 
 export const metadata = {
-  metadataBase: new URL("https://orbithub11.vercel.app"),
+  metadataBase: new URL("https://Nqta11.vercel.app"),
   title: siteTitle,
   description: siteDescription,
   openGraph: {
     title: siteTitle,
     description: siteDescription,
-    url: "https://orbithub11.vercel.app",
-    siteName: "OrbitHub",
+    url: "https://Nqta11.vercel.app",
+    siteName: "Nqta",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "OrbitHub Banner",
+        alt: "Nqta Banner",
       },
     ],
     type: "website",

@@ -1,15 +1,22 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-function Card({ className, size = "default", ...props }) {
+function Card({
+  className,
+  size = "default",
+  interactive = false,
+  padding = "default",
+  ...props
+}) {
   return (
     <div
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-6 text-foreground font-cairo shadow-sm",
-        "hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 transition-all duration-200",
-        "data-[size=sm]:p-3.5 data-[size=sm]:sm:p-4 data-[size=sm]:gap-2.5 data-[size=sm]:sm:gap-3",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card text-foreground font-cairo shadow-none data-[size=sm]:rounded-xl data-[size=sm]:gap-3",
+        padding === "default" ? "p-5 sm:p-6 data-[size=sm]:p-4" : "p-0 data-[size=sm]:p-0",
+        interactive &&
+          "hover:border-primary/40 transition-colors duration-150 cursor-pointer",
         className
       )}
       {...props}

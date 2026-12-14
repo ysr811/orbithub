@@ -8,16 +8,17 @@ import { buttonVariants } from "@/components/ui/button";
 
 const selectVariants = cva(
   [
-    "w-full appearance-none border border-border bg-card font-medium text-foreground font-cairo transition-all duration-150 cursor-pointer outline-none shadow-xs",
-    "focus:border-primary focus:ring-2 focus:ring-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40",
+    "w-full appearance-none border border-border bg-card font-medium text-foreground font-cairo transition-all duration-150 cursor-pointer outline-none shadow-none",
+    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35",
     "disabled:cursor-not-allowed disabled:opacity-40 disabled:bg-muted/40",
     "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20",
   ].join(" "),
   {
     variants: {
       size: {
-        sm: "h-9 md:h-8 rounded-lg ps-3 pe-9 py-1.5 text-xs",
-        default: "h-11 md:h-9 rounded-xl ps-3.5 pe-10 py-2 text-base md:text-sm",
+        sm: "h-9 md:h-8 rounded-lg md:rounded-md ps-3 pe-9 py-1.5 text-xs",
+        default:
+          "h-11 md:h-9 rounded-xl md:rounded-lg ps-3.5 pe-10 py-2 text-base md:text-sm",
         lg: "h-12 md:h-11 rounded-xl ps-4 pe-10 py-2.5 text-sm sm:text-base",
       },
     },
@@ -28,7 +29,7 @@ const selectVariants = cva(
 );
 
 /**
- * Native Select primitive styled to match OrbitHub design tokens.
+ * Native Select primitive styled to match Nqta design tokens.
  * Uses the OS-native picker on touch devices and standard dropdown on desktop.
  */
 function Select({
@@ -163,7 +164,7 @@ function IconSelect({
       <div
         className={cn(
           buttonVariants({ variant, size }),
-          "pointer-events-none peer-hover:bg-muted peer-active:scale-[0.98] peer-focus-visible:border-ring peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50 peer-disabled:opacity-50"
+          "pointer-events-none peer-hover:bg-muted peer-active:scale-[0.98] peer-focus-visible:border-ring peer-focus-visible:ring-2 peer-focus-visible:ring-ring/35 peer-disabled:opacity-50"
         )}
         aria-hidden="true"
       >

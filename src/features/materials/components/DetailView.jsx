@@ -41,7 +41,7 @@ export default function MaterialDetailView({ material }) {
 
   return (
     <div className="w-full max-w-5xl mx-auto flex flex-col gap-5 mt-4 font-cairo">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Button
           variant="ghost"
           icon={<ArrowRight />}

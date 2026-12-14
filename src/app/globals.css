@@ -33,10 +33,11 @@
   --accent: #EEF0F9;
   --accent-foreground: #0E0F28;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #D8DAEB;
+  /* --border: #D8DAEB; */
+  --border: #FFFFFF;
   --input: #D8DAEB;
   --ring: #2A3EF4;
-  --radius: 0.75rem;
+  --radius: 1.25rem;
 }
 
 .dark {
@@ -58,6 +59,12 @@
   --border: #3E3F53;
   --input: #3E3F53;
   --ring: #2A3EF4;
+}
+
+@supports (corner-shape: superellipse(1.35)) {
+  :root {
+    --radius: 1.5rem;
+  }
 }
 
 body {
@@ -95,13 +102,18 @@ body {
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-xs: calc(var(--radius) * 1 / 2);
+  --radius-sm: calc(var(--radius) * 2 / 3);
+  --radius-md: calc(var(--radius) * 5 / 6);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 7 / 6);
+  --radius-2xl: calc(var(--radius) * 3 / 2);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 7 / 3);
+}
+
+@utility squircle {
+  corner-shape: superellipse(1.35);
 }
 
 @layer base {
@@ -122,6 +134,11 @@ body {
   blockquote {
     @apply leading-relaxed;
     font-size: 1rem;
+  }
+  @supports (corner-shape: superellipse(1.35)) {
+    :where([class*="rounded-"]):not(.rounded-full, .rounded-none) {
+      corner-shape: superellipse(1.35);
+    }
   }
 }
 

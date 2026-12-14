@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button";
 
 const inputVariants = cva(
   [
-    "w-full min-w-0 border border-border bg-card font-cairo text-foreground transition-all duration-150 outline-none shadow-xs",
+    "w-full min-w-0 border border-border bg-card font-cairo text-foreground shadow-none transition-all duration-150 outline-none",
     "placeholder:text-muted-foreground/60 placeholder:font-cairo",
-    "focus:border-primary focus:ring-2 focus:ring-primary/40 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40",
+    "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/35",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted/50",
     "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50",
     "file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-xs file:font-semibold file:text-foreground",
@@ -19,8 +19,9 @@ const inputVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-9 md:h-8 rounded-lg px-3 py-1.5 text-xs",
-        default: "h-11 md:h-9 rounded-xl px-3.5 py-2 text-base md:text-sm",
+        sm: "h-9 md:h-8 rounded-lg md:rounded-md px-3 py-1.5 text-xs",
+        default:
+          "h-11 md:h-9 rounded-xl md:rounded-lg px-3.5 py-2 text-base md:text-sm",
         lg: "h-12 md:h-11 rounded-xl px-4 py-2.5 text-sm sm:text-base",
       },
     },
@@ -54,12 +55,12 @@ function Input({
   ...props
 }) {
   const hasStart = Boolean(startIcon);
-  const hasEnd = Boolean(endIcon) || Boolean(onClear);
   const hasClearableValue =
     Boolean(onClear) &&
     props.value !== undefined &&
     props.value !== null &&
     String(props.value).length > 0;
+  const hasEnd = Boolean(endIcon) || hasClearableValue;
 
   const inputElement = (
     <InputPrimitive
@@ -68,14 +69,14 @@ function Input({
       className={cn(
         inputVariants({ size }),
         hasStart && "ps-10",
-        hasEnd && "pe-10",
+        endIcon && hasClearableValue ? "pe-16" : hasEnd && "pe-10",
         className
       )}
       {...props}
     />
   );
 
-  if (!hasStart && !hasEnd) {
+  if (!hasStart && !hasEnd && !onClear) {
     return inputElement;
   }
 
@@ -99,7 +100,7 @@ function Input({
               size="icon-xs"
               onClick={onClear}
               aria-label={clearLabel}
-              className="size-8 md:size-7 rounded-lg text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground"
             >
               <X className="size-3.5" />
             </Button>

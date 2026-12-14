@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
     .join(" — ");
 
   return {
-    title: `${title} | OrbitHub`,
+    title: `${title} | Nqta`,
     description: details || title,
   };
 }

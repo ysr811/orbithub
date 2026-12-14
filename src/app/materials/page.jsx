@@ -8,7 +8,7 @@ import Client from "@/features/materials/components/Client";
 import Skeleton from "@/features/materials/components/Skeleton";
 
 export const metadata = {
-  title: "الملازم والملخصات | OrbitHub",
+  title: "الملازم والملخصات | Nqta",
   description:
     "جميع الملازم والملخصات الدراسية الأكاديمية لطلاب كلية الحاسبات وتقنية المعلومات في مكان واحد",
 };
@@ -26,9 +26,7 @@ async function MaterialsContent() {
         action={
           <Button
             render={<Link href="/" />}
-            size="sm"
             icon={<ArrowRight />}
-            className="h-9 px-5 font-bold"
           >
             الرجوع
           </Button>

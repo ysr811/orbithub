@@ -66,7 +66,7 @@ export default function ReindexButton() {
   };
 
   return (
-    <div className="my-6 p-4 sm:p-5 rounded-xl bg-primary/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-cairo">
+    <div className="my-6 p-4 sm:p-5 rounded-2xl border border-primary/20 bg-primary/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-cairo">
       <div className="flex flex-col gap-1">
         <h4 className="text-sm font-bold text-foreground">
           التحديث السريع للفهرس السحابي
@@ -76,7 +76,9 @@ export default function ReindexButton() {
             role="status"
             aria-live="polite"
             className={`text-xs font-medium ${
-              status === "error" ? "text-destructive" : "text-emerald-700"
+              status === "error"
+                ? "text-destructive"
+                : "text-emerald-700 dark:text-emerald-400"
             }`}
           >
             {message}
@@ -87,6 +89,7 @@ export default function ReindexButton() {
       <div className="flex flex-col sm:items-end gap-2 shrink-0">
         <Button
           type="button"
+          size="default"
           onClick={handleReindex}
           loading={isPending}
           disabled={status === "success"}
@@ -97,7 +100,7 @@ export default function ReindexButton() {
               ? CheckCircle2
               : RefreshCw
           }
-          className={`h-auto md:h-auto px-5 py-2.5 font-bold text-xs sm:text-sm ${
+          className={`font-bold text-xs sm:text-sm ${
             status === "success"
               ? "bg-emerald-600 text-white hover:bg-emerald-600 disabled:opacity-100"
               : status === "error"
