@@ -18,7 +18,7 @@ function AccordionItem({ className, ...props }) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b border-border last:border-b-0 px-6 hover:bg-muted/40 duration-200", className)}
+      className={cn("group/accordion-item border-b border-border last:border-b-0 hover:bg-muted/40 duration-200", className)}
       {...props}
     />
   );
@@ -30,7 +30,7 @@ function AccordionTrigger({ className, children, ...props }) {
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex w-full items-center justify-between gap-4 py-5 text-start text-base sm:text-lg font-bold text-foreground cursor-pointer transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md [&[data-panel-open]>svg]:rotate-180",
+          "flex w-full items-center justify-between gap-4 px-6 py-5 text-start text-base sm:text-lg font-bold text-foreground cursor-pointer transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring group-first/accordion-item:rounded-t-2xl group-last/accordion-item:rounded-b-2xl group-last/accordion-item:data-[panel-open]:rounded-b-none [&[data-panel-open]>svg]:rotate-180",
           className
         )}
         {...props}
@@ -55,7 +55,7 @@ function AccordionContent({ className, children, ...props }) {
       )}
       {...props}
     >
-      <div className="pb-5">{children}</div>
+      <div className="px-6 pb-5">{children}</div>
     </AccordionPrimitive.Panel>
   );
 }

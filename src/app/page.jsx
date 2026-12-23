@@ -5,6 +5,7 @@ import Hero from "@/features/home/components/Hero";
 import About from "@/features/home/components/About";
 import FeaturesGrid from "@/features/home/components/FeaturesGrid";
 import GuidesSection from "@/features/home/components/GuidesSection";
+import Contributors from "@/features/home/components/Contributors";
 import FAQ from "@/features/home/components/FAQ";
 import Footer from "@/features/home/components/Footer";
 
@@ -24,6 +25,7 @@ export default function Home() {
         <About />
         <FeaturesGrid />
         <GuidesSection />
+        <Contributors />
         <FAQ />
       </main>
 
