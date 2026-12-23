@@ -2,8 +2,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme {
   --font-cairo: var(--font-cairo), sans-serif;
   --font-museo: var(--font-museo), sans-serif;
@@ -38,27 +36,6 @@
   --input: #D8DAEB;
   --ring: #2A3EF4;
   --radius: 1.25rem;
-}
-
-.dark {
-  --background: #0E0F28;
-  --foreground: #E4E5F2;
-  --surface: #26273E;
-  --card: #26273E;
-  --card-foreground: #E4E5F2;
-  --popover: #26273E;
-  --popover-foreground: #E4E5F2;
-  --primary: #2A3EF4;
-  --primary-foreground: #FFFFFF;
-  --secondary: #7A89EA;
-  --secondary-foreground: #0E0F28;
-  --muted: #3E3F53;
-  --muted-foreground: #E4E5F2;
-  --accent: #26273E;
-  --accent-foreground: #E4E5F2;
-  --border: #3E3F53;
-  --input: #3E3F53;
-  --ring: #2A3EF4;
 }
 
 @supports (corner-shape: superellipse(1.35)) {
