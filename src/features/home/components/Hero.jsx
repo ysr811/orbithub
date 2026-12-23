@@ -37,7 +37,8 @@ export default function Hero() {
 
           <Button
             render={<Link href="/decs" />}
-            variant="outline"
+            variant="secondary"
+            className="bg-white hover:bg-muted"
             size="lg"
           >
             تصفح المقالات
