@@ -15,7 +15,7 @@ const museoModerno = MuseoModerno({
   preload: false,
 });
 
-const siteTitle = "Nqta | كلية الحاسبات وتقنية المعلومات";
+const siteTitle = "Orbit Platform | كلية الحاسبات وتقنية المعلومات";
 const siteDescription =
   "بوابة طلاب كلية الحاسبات وتقنية المعلومات - المقررات والملازم الدراسية في مكان واحد.";
 
@@ -27,13 +27,13 @@ export const metadata = {
     title: siteTitle,
     description: siteDescription,
     url: "https://Nqta11.vercel.app",
-    siteName: "Nqta",
+    siteName: "Orbit Platform",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Nqta Banner",
+        alt: "Orbit Platform Banner",
       },
     ],
     type: "website",

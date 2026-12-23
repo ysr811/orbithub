@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   if (!doc) return {};
 
   return {
-    title: `${doc.title} | Nqta`,
+    title: `${doc.title} | Orbit Platform`,
     description: doc.description,
   };
 }

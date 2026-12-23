@@ -15,6 +15,8 @@ export default function MaterialSkeleton({
     <div
       role="status"
       aria-label="جارِ تحميل الملخصات..."
+      data-page-skeleton=""
+      data-lenis-prevent=""
       className="flex flex-col gap-4 sm:gap-5 w-full font-cairo"
     >
       <span className="sr-only">جارِ تحميل الملخصات الدراسية...</span>

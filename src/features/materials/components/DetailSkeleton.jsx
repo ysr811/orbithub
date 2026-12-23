@@ -3,6 +3,8 @@ export default function MaterialDetailSkeleton() {
     <div
       role="status"
       aria-label="جاري تحميل تفاصيل الملزمة..."
+      data-page-skeleton=""
+      data-lenis-prevent=""
       className="w-full max-w-5xl mx-auto flex flex-col gap-5 mt-4 font-cairo"
     >
       <span className="sr-only">جاري تحميل تفاصيل الملزمة...</span>

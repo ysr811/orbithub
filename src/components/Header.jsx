@@ -113,8 +113,8 @@ export default function Header() {
           className="justify-self-end md:justify-self-start flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/35"
         >
           <Image
-            src="/logo/text-logo-dark-rtl.svg"
-            alt="Nqta Logo"
+            src="/logo/dark-rtl.svg"
+            alt="Orbit Platform Logo"
             width={120}
             height={36}
             loading="eager"
@@ -124,8 +124,8 @@ export default function Header() {
             )}
           />
           <Image
-            src="/logo/logo-hub.svg"
-            alt="Nqta Logo"
+            src="/logo/dark-icon.svg"
+            alt="Orbit Platform Logo"
             width={120}
             height={36}
             loading="eager"

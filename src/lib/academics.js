@@ -13,6 +13,11 @@ const ORDINAL_LABELS = {
   4: "الرابع",
 };
 
+export function getOrdinalLabel(value) {
+  const num = Number(value);
+  return ORDINAL_LABELS[num] || String(value);
+}
+
 const MAJOR_LABELS = Object.fromEntries(
   MAJOR_OPTIONS.map((opt) => [opt.value, opt.label])
 );

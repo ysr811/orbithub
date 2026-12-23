@@ -4,40 +4,16 @@ import * as React from "react";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
-
-const COLUMN_CLASSES = {
-  2: "grid-cols-2",
-  3: "grid-cols-3",
-  4: "grid-cols-2 sm:grid-cols-4",
-  5: "grid-cols-3 sm:grid-cols-5",
-};
 
 /**
- * Accessible radio group container styled for button-like single choice selection.
+ * Accessible radio group container styled as a segmented control.
  */
 function RadioGroup({ className, ...props }) {
   return (
     <RadioGroupPrimitive
       data-slot="radio-group"
-      className={cn("grid gap-2 font-cairo", className)}
-      {...props}
-    />
-  );
-}
-
-/**
- * Individual radio option styled to match Button outline/primary states.
- */
-function RadioGroupItem({ className, ...props }) {
-  return (
-    <RadioPrimitive.Root
-      data-slot="radio-group-item"
       className={cn(
-        buttonVariants({ variant: "outline", size: "default" }),
-        "w-full min-w-0 border-input",
-        "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:hover:bg-primary/85 data-checked:hover:text-primary-foreground",
-        "data-disabled:pointer-events-none data-disabled:opacity-50",
+        "relative isolate grid grid-flow-col auto-cols-fr gap-1 rounded-xl md:rounded-lg bg-muted p-1 font-cairo",
         className
       )}
       {...props}
@@ -46,7 +22,23 @@ function RadioGroupItem({ className, ...props }) {
 }
 
 /**
- *Labeled button-style RadioGroup field for compact fixed-set selections.
+ * Individual radio option styled as a segmented control item.
+ */
+function RadioGroupItem({ className, ...props }) {
+  return (
+    <RadioPrimitive.Root
+      data-slot="radio-group-item"
+      className={cn(
+        "inline-flex items-center justify-center min-w-0 h-10 md:h-8 px-2 rounded-lg md:rounded-md text-sm font-semibold text-muted-foreground whitespace-nowrap truncate transition-colors duration-300 cursor-pointer outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-checked:text-primary data-checked:hover:text-primary data-disabled:pointer-events-none data-disabled:opacity-50",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * Labeled segmented-control RadioGroup field for compact fixed-set selections.
  */
 function RadioGroupField({
   label,
@@ -59,6 +51,9 @@ function RadioGroupField({
 }) {
   const generatedId = React.useId();
   const labelId = `${id || generatedId}-label`;
+  const count = options.length;
+  const activeIndex = options.findIndex((opt) => opt.value === value);
+  const segment = `((100% - 0.5rem - ${(count - 1) * 0.25}rem) / ${count})`;
 
   return (
     <div className={cn("flex flex-col gap-1.5 font-cairo w-full", className)}>
@@ -73,8 +68,19 @@ function RadioGroupField({
         value={value}
         onValueChange={(next) => onChange?.(next)}
         disabled={disabled}
-        className={COLUMN_CLASSES[options.length] ?? "grid-cols-2 sm:grid-cols-3"}
       >
+        {/* Shared sliding indicator glides to the active option */}
+        {activeIndex >= 0 && (
+          <span
+            aria-hidden="true"
+            data-slot="radio-group-indicator"
+            className="pointer-events-none absolute inset-y-1 -z-10 rounded-lg md:rounded-md bg-card shadow-xs transition-[inset-inline-start] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+            style={{
+              width: `calc${segment}`,
+              insetInlineStart: `calc(0.25rem + ${activeIndex} * (${segment} + 0.25rem))`,
+            }}
+          />
+        )}
         {options.map((opt) => (
           <RadioGroupItem
             key={opt.value}

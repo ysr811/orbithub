@@ -20,8 +20,8 @@ export default function Footer() {
             className="inline-flex w-fit items-center rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/35"
           >
             <Image
-              src="/logo/text-logo-hub.svg"
-              alt="Nqta"
+              src="/logo/dark-rtl.svg"
+              alt="Orbit Platform"
               width={120}
               height={36}
               className="h-7 w-auto object-contain"
@@ -46,7 +46,7 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-muted-foreground">
-        <span>Nqta • كلية الحاسبات وتقنية المعلومات</span>
+        <span>Orbit Platform • كلية الحاسبات وتقنية المعلومات</span>
         <span>مفتوح المصدر لخدمة الطلبة</span>
       </div>
     </footer>

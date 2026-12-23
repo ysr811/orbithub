@@ -170,3 +170,10 @@ body {
   animation: skeleton-shimmer 1.6s linear infinite;
   pointer-events: none;
 }
+
+html:has([data-page-skeleton]),
+html:has([data-page-skeleton]) body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  overscroll-behavior: none;
+}

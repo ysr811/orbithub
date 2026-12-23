@@ -16,6 +16,7 @@ import {
   MAJOR_OPTIONS,
   LEVEL_OPTIONS,
   SEMESTER_OPTIONS,
+  getOrdinalLabel,
 } from "@/lib/academics";
 import {
   isOnboardingCompleted,
@@ -26,6 +27,14 @@ import {
 
 const DISMISSED_SESSION_KEY = "onboarding_dismissed";
 const subscribeNoop = () => () => {};
+const SHORT_LEVEL_OPTIONS = LEVEL_OPTIONS.map((opt) => ({
+  ...opt,
+  label: getOrdinalLabel(opt.value),
+}));
+const SHORT_SEMESTER_OPTIONS = SEMESTER_OPTIONS.map((opt) => ({
+  ...opt,
+  label: getOrdinalLabel(opt.value),
+}));
 
 function isDismissedInSession() {
   if (typeof window === "undefined") return false;
@@ -64,10 +73,10 @@ function PreferencesModalBody({ initialStep, onClose, onDismiss }) {
   if (step === 1) {
     return (
       <>
-        <DialogImage src="/onboarding.png" alt="أهلاً بك في Orbit Hub" />
+        <DialogImage src="/onboarding.png" alt="أهلاً بك في منصة أوربيت" />
 
         <DialogHeader>
-          <DialogTitle>أهلاً بك في Orbit Hub</DialogTitle>
+          <DialogTitle>أهلاً بك في منصة أوربيت</DialogTitle>
           <DialogDescription>
             بوابة طلاب كلية الحاسبات وتقنية المعلومات للوصول السريع إلى المقررات والملازم الدراسية.
           </DialogDescription>
@@ -115,14 +124,14 @@ function PreferencesModalBody({ initialStep, onClose, onDismiss }) {
             label="المستوى الدراسي"
             value={level}
             onChange={setLevel}
-            options={LEVEL_OPTIONS}
+            options={SHORT_LEVEL_OPTIONS}
           />
 
           <RadioGroupField
             label="الترم الدراسي"
             value={semester}
             onChange={setSemester}
-            options={SEMESTER_OPTIONS}
+            options={SHORT_SEMESTER_OPTIONS}
           />
         </div>
 

@@ -19,19 +19,16 @@ const CAPABILITIES = [
     title: "كل ملفاتك في مكان واحد",
     description:
       "الملازم مرتبة حسب تخصصك ومستواك ومادتك، بدون بحث في مجموعات الدردشة.",
-    icon: Layers,
   },
   {
     title: "وصول أسرع",
     description:
       "ابحث عن أي ملف بالاسم أو المادة أو المدرّس، وافتحه مباشرة قبل التحميل.",
-    icon: FileSearch,
   },
   {
     title: "دائماً محدّثة",
     description:
       "مندوبو الدفعات يرفعون الملفات أولاً بأول، فتصلك أحدث نسخة دائماً.",
-    icon: FolderSync,
   },
 ];
 
@@ -70,7 +67,7 @@ export default function FeaturesGrid() {
       const progress = (sectionCenter - viewportCenter) / window.innerHeight;
       const deltaX = Math.max(
         -setWidth * 0.45,
-        Math.min(setWidth * 0.45, progress * 150)
+        Math.min(setWidth * 0.45, progress * 150),
       );
 
       trackRef.current.style.transform = `translate3d(${(-setWidth + deltaX).toFixed(2)}px, 0, 0)`;
@@ -105,7 +102,7 @@ export default function FeaturesGrid() {
         id="platform-capabilities-heading"
         className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight"
       >
-        لماذا منصة نقطة؟
+        لماذا منصة أوربيت؟
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -114,12 +111,6 @@ export default function FeaturesGrid() {
           return (
             <Card key={item.title} className="gap-3">
               <CardHeader className="gap-3">
-                <div
-                  aria-hidden="true"
-                  className="size-11 md:size-9 rounded-xl md:rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0"
-                >
-                  <Icon className="size-5 md:size-4" strokeWidth={2} />
-                </div>
                 <CardTitle>{item.title}</CardTitle>
               </CardHeader>
               <CardContent>

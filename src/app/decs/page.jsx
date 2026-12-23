@@ -2,9 +2,9 @@ import { docsList } from "@/data/docs";
 import Card from "@/features/decs/components/Card";
 
 export const metadata = {
-  title: "المقالات والأدلة | Nqta",
+  title: "المقالات والأدلة | Orbit Platform",
   description:
-    "دليل ومقالات منصة Orbit Hub لطلاب كلية الحاسبات وتقنية المعلومات في جامعة حضرموت.",
+    "دليل ومقالات منصة أوربيت لطلاب كلية الحاسبات وتقنية المعلومات في جامعة حضرموت.",
 };
 
 export default function DecsOverviewPage() {

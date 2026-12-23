@@ -15,8 +15,7 @@ import {
   MAJOR_OPTIONS,
   DEFAULT_LEVELS,
   DEFAULT_SEMESTERS,
-  getShortLevelLabel,
-  getShortSemesterLabel,
+  getOrdinalLabel,
 } from "@/lib/academics";
 
 const ALL_MAJORS_OPTIONS = [{ value: "", label: "الكل" }, ...MAJOR_OPTIONS];
@@ -117,7 +116,7 @@ export default function MaterialFilterDrawer({
                 { value: "", label: "الكل" },
                 ...availableSemesters.map((sem) => ({
                   value: String(sem),
-                  label: getShortSemesterLabel(sem),
+                  label: getOrdinalLabel(sem),
                 })),
               ]}
             />
@@ -133,7 +132,7 @@ export default function MaterialFilterDrawer({
                 { value: "", label: "الكل" },
                 ...availableLevels.map((lvl) => ({
                   value: String(lvl),
-                  label: getShortLevelLabel(lvl),
+                  label: getOrdinalLabel(lvl),
                 })),
               ]}
             />

@@ -8,7 +8,7 @@ import Client from "@/features/materials/components/Client";
 import Skeleton from "@/features/materials/components/Skeleton";
 
 export const metadata = {
-  title: "الملازم والملخصات | Nqta",
+  title: "الملازم والملخصات | Orbit Platform",
   description:
     "جميع الملازم والملخصات الدراسية الأكاديمية لطلاب كلية الحاسبات وتقنية المعلومات في مكان واحد",
 };

@@ -38,7 +38,7 @@ export default function MaterialFilterBar({
           <Input
             type="text"
             size="default"
-            placeholder="ابحث باسم الملزمة، المادة، أو الأستاذ..."
+            placeholder="ابحث, ملازم ,دكتور..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             startIcon={Search}

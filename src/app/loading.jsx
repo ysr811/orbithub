@@ -4,10 +4,12 @@ export default function Loading() {
   return (
     <div
       dir="rtl"
+      data-page-skeleton=""
+      data-lenis-prevent=""
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground select-none gap-12"
     >
       <Image
-        src="/logo/logo-light.svg"
+        src="/logo/light-icon.svg"
         alt="Orbit Logo"
         width={96}
         height={96}

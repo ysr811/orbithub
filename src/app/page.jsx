@@ -5,6 +5,7 @@ import Hero from "@/features/home/components/Hero";
 import About from "@/features/home/components/About";
 import FeaturesGrid from "@/features/home/components/FeaturesGrid";
 import GuidesSection from "@/features/home/components/GuidesSection";
+import FAQ from "@/features/home/components/FAQ";
 import Footer from "@/features/home/components/Footer";
 
 const PreferencesModal = dynamic(() =>
@@ -23,6 +24,7 @@ export default function Home() {
         <About />
         <FeaturesGrid />
         <GuidesSection />
+        <FAQ />
       </main>
 
       <div className="w-full pb-6 sm:pb-10 lg:pb-12">
