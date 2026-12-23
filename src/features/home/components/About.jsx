@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section
       aria-labelledby="about-heading"
-      className="relative -mx-4 sm:-mx-6 lg:-mx-8 min-h-75 "
+      className="relative -mx-4 sm:-mx-6 lg:-mx-8 min-h-75 flex items-center justify-center"
     >
       <div className="w-full will-change-transform overflow-x-hidden py-3 lg:py-0">
         <Image
@@ -15,7 +15,7 @@ export default function About() {
           width={2000}
           height={984}
           sizes="100vw"
-          className="block w-full h-auto scale-110 sm:scale-105 lg:scale-100"
+          className="block w-full min-h-80 sm:min-h-[26rem] lg:min-h-0 h-auto object-cover object-center"
         />
       </div>
     </section>
