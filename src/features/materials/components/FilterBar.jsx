@@ -66,11 +66,11 @@ export default function MaterialFilterBar({
             variant="outline"
             size="default"
             onClick={onOpenDrawer}
-            className="relative overflow-visible px-3.5 sm:px-4 shrink-0"
+            icon={<Funnel className="text-primary" />}
+            className="relative overflow-visible shrink-0"
             aria-label="فتح خيارات التصفية"
           >
-            <Funnel className="size-4 text-primary" />
-            <span className="font-cairo text-xs sm:text-sm">فلتر</span>
+            فلتر
             {activeFilterCount > 0 && (
               <span
                 aria-hidden="true"

@@ -23,6 +23,7 @@ export default function Hero() {
           <span className="block mt-1.5 sm:mt-2 font-bold text-white">
             وتقنية المعلومات
           </span>
+          
         </h1>
 
         <p className="max-w-md sm:max-w-xl md:max-w-2xl text-sm sm:text-lg md:text-xl text-white/95 leading-relaxed font-medium [text-shadow:0_1px_10px_rgba(11,14,42,0.45)] will-change-transform">

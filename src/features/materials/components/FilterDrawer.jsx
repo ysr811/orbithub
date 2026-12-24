@@ -41,10 +41,8 @@ export default function MaterialFilterDrawer({
   activeFilterCount,
   savedPreferences = { major: "", level: "", semester: "" },
 }) {
-  const availableLevels =
-    options?.levels?.length > 0 ? options.levels : DEFAULT_LEVELS;
-  const availableSemesters =
-    options?.semesters?.length > 0 ? options.semesters : DEFAULT_SEMESTERS;
+  const availableLevels = DEFAULT_LEVELS;
+  const availableSemesters = DEFAULT_SEMESTERS;
 
   const hasSavedMajor = Boolean(savedPreferences?.major);
   const hasSavedLevel = Boolean(savedPreferences?.level);
