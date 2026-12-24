@@ -4,92 +4,82 @@
  * To customize:
  * 1. Replace batch logos in `public/contributors/batches/` and update `participatingBatches`.
  * 2. Replace contributor photos in `public/contributors/people/` and update `individualContributors`.
- * 3. Leave `image` empty (`""`) to show the `fallback` initials automatically.
+ * 3. Leave `image` empty (`""`) to derive fallback initials automatically from the first two words of `name`.
  * 4. Add an optional external URL in `href` to make an avatar clickable.
  */
 
 export const participatingBatches = [
   {
     id: 1,
-    name: "الدفعة 01 — علوم الحاسوب — المستوى الأول",
+    name: "orbit 11",
     subtitle: "علوم الحاسوب",
-    image: "/contributors/batches/cs-batch-1.svg",
-    fallback: "CS",
-    href: "",
+    image: "/contributors/batches/orbit.png",
+    href: "https://www.instagram.com/orbit.cs/",
   },
   {
     id: 2,
-    name: "الدفعة 01 — تقنية المعلومات — المستوى الأول",
-    subtitle: "تقنية المعلومات",
-    image: "/contributors/batches/it-batch-1.svg",
-    fallback: "IT",
-    href: "",
+    name: "elite 10",
+    subtitle: "علوم حاسوب",
+    image: "/contributors/batches/elite.png",
+    href: "https://www.instagram.com/elite.cs.10/",
   },
   {
     id: 3,
-    name: "الدفعة 02 — علوم الحاسوب — المستوى الثاني",
-    subtitle: "علوم الحاسوب",
-    image: "/contributors/batches/cs-batch-2.svg",
-    fallback: "CS",
+    name: "",
+    subtitle: "تقنية المعلومات",
+    image: "/contributors/batches/",
     href: "",
   },
   {
     id: 4,
-    name: "الدفعة 02 — تقنية المعلومات — المستوى الثاني",
-    subtitle: "تقنية المعلومات",
-    image: "/contributors/batches/it-batch-2.svg",
-    fallback: "IT",
+    name: "",
+    subtitle: "علوم حاسوب",
+    image: "/contributors/batches/",
     href: "",
-  },
+  }
 ];
 
 export const individualContributors = [
   {
     id: 1,
-    name: "مطور المنصة",
-    subtitle: "تطوير وتصميم",
-    image: "/contributors/people/person-1.svg",
-    fallback: "م م",
+    name: "ياسر طارق بن بشر",
+    subtitle: "مطور و مصمم المنصة",
+    image: "/contributors/people/yasser_tareq.png",
     href: "",
   },
   {
     id: 2,
-    name: "منسق المحتوى",
+    name: "عبدالله سعيد بن بشر",
     subtitle: "تنظيم المقررات",
-    image: "/contributors/people/person-2.svg",
-    fallback: "م ح",
+    image: "/contributors/people/abdllah_saeed.png",
     href: "",
   },
   {
     id: 3,
-    name: "مندوب دفعة علوم الحاسوب",
-    subtitle: "رفع الملازم",
-    image: "",
-    fallback: "أ م",
+    name: "ابراهيم ايهاب الجعيدي",
+    subtitle: "تنظيم المقررات",
+    image: "/contributors/people/ibrahim_ehab.png",
     href: "",
   },
   {
     id: 4,
-    name: "مندوب دفعة تقنية المعلومات",
-    subtitle: "مراجعة الملفات",
-    image: "",
-    fallback: "س ع",
+    name: "انس حمزه الحامدي - مندوب orbit",
+    subtitle: "تنظيم المقررات",
+    image: "/contributors/people/",
     href: "",
   },
   {
     id: 5,
-    name: "مساهم في التوثيق",
-    subtitle: "أدلة إرشادية",
-    image: "",
-    fallback: "خ ب",
+    name: "صالح الدقيل",
+    subtitle: "تنظيم المقررات",
+    image: "/contributors/people/",
     href: "",
   },
   {
     id: 6,
-    name: "مساهم في الأرشفة",
-    subtitle: "فهرسة Google Drive",
-    image: "",
-    fallback: "م ر",
+    name: "ابراهيم صالح",
+    subtitle: "تنظيم المقررات",
+    image: "/contributors/people/",
     href: "",
-  },
+  }
 ];

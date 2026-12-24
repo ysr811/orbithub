@@ -36,15 +36,61 @@ function AvatarImage({ className, src, alt = "", ...props }) {
   );
 }
 
+const AVATAR_FALLBACK_COLORS = [
+  "bg-blue-100 text-blue-700",
+  "bg-indigo-100 text-indigo-700",
+  "bg-violet-100 text-violet-700",
+  "bg-sky-100 text-sky-700",
+  "bg-teal-100 text-teal-700",
+  "bg-emerald-100 text-emerald-700",
+  "bg-amber-100 text-amber-800",
+  "bg-rose-100 text-rose-700",
+];
+
+function getFallbackColorClass(seed) {
+  const key = String(seed || "").trim();
+  if (!key) return "bg-muted text-foreground";
+
+  let hash = 0;
+  for (let i = 0; i < key.length; i += 1) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+
+  return AVATAR_FALLBACK_COLORS[hash % AVATAR_FALLBACK_COLORS.length];
+}
+
 /**
  * Fallback initials or placeholder rendered when no image is available.
+ * Picks a deterministic color from AVATAR_FALLBACK_COLORS using `colorKey` or text children.
  */
-function AvatarFallback({ className, ...props }) {
+function AvatarFallback({ className, colorKey, children, ...props }) {
+  const seed = colorKey ?? (typeof children === "string" ? children : "");
+  const colorClass = getFallbackColorClass(seed);
+
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full bg-muted font-cairo text-xs font-bold text-foreground",
+        "flex size-full items-center justify-center rounded-full font-cairo text-xs font-bold",
+        colorClass,
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </AvatarPrimitive.Fallback>
+  );
+}
+
+/**
+ * Overlapping avatar group container following the shadcn/ui AvatarGroup pattern.
+ */
+function AvatarGroup({ className, ...props }) {
+  return (
+    <div
+      data-slot="avatar-group"
+      className={cn(
+        "group/avatar-group flex items-center [&>*:not(:first-child)]:-ms-2.5 [&_[data-slot=avatar]]:ring-2 [&_[data-slot=avatar]]:ring-card",
         className
       )}
       {...props}
@@ -52,4 +98,4 @@ function AvatarFallback({ className, ...props }) {
   );
 }
 
-export { Avatar, AvatarImage, AvatarFallback };
+export { Avatar, AvatarImage, AvatarFallback, AvatarGroup };

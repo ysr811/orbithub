@@ -10,7 +10,12 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarGroup,
+} from "@/components/ui/avatar";
 import {
   TooltipProvider,
   Tooltip,
@@ -18,61 +23,70 @@ import {
   TooltipContent,
 } from "@/components/ui/tooltip";
 
+function getInitials(name) {
+  const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "";
+  if (words.length === 1) return Array.from(words[0]).slice(0, 2).join("");
+  return words
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join(" ");
+}
+
 function AvatarStripItem({ item, avatarClassName, showSubtitle = false }) {
   const fullLabel =
     showSubtitle && item.subtitle
       ? `${item.name} — ${item.subtitle}`
       : item.name;
+  const fallbackText = item.fallback?.trim() || getInitials(item.name);
   const triggerClass =
     "inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card cursor-pointer";
 
   const avatarNode = (
     <Avatar className={avatarClassName}>
       <AvatarImage src={item.image} alt={item.name} />
-      <AvatarFallback>{item.fallback}</AvatarFallback>
+      <AvatarFallback colorKey={item.name}>{fallbackText}</AvatarFallback>
     </Avatar>
   );
 
   return (
-    <li>
-      <Tooltip>
-        {item.href ? (
-          <TooltipTrigger
-            render={
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={fullLabel}
-              />
-            }
-            className={triggerClass}
-          >
-            {avatarNode}
-          </TooltipTrigger>
-        ) : (
-          <TooltipTrigger
-            type="button"
-            closeOnClick={false}
-            aria-label={fullLabel}
-            className={triggerClass}
-          >
-            {avatarNode}
-          </TooltipTrigger>
-        )}
+    <Tooltip>
+      {item.href ? (
+        <TooltipTrigger
+          render={
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={fullLabel}
+            />
+          }
+          className={triggerClass}
+        >
+          {avatarNode}
+        </TooltipTrigger>
+      ) : (
+        <TooltipTrigger
+          type="button"
+          closeOnClick={false}
+          aria-label={fullLabel}
+          className={triggerClass}
+        >
+          {avatarNode}
+        </TooltipTrigger>
+      )}
 
-        <TooltipContent>
-          <div className="flex flex-col gap-0.5 text-center">
-            <span className="font-bold">{item.name}</span>
-            {showSubtitle && item.subtitle && (
-              <span className="text-[11px] text-background/75">
-                {item.subtitle}
-              </span>
-            )}
-          </div>
-        </TooltipContent>
-      </Tooltip>
-    </li>
+      <TooltipContent>
+        <div className="flex flex-col gap-0.5 text-center">
+          <span className="font-bold">{item.name}</span>
+          {showSubtitle && item.subtitle && (
+            <span className="text-[11px] text-slate-300">
+              {item.subtitle}
+            </span>
+          )}
+        </div>
+      </TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -103,10 +117,7 @@ export default function Contributors() {
 
       <TooltipProvider delay={100}>
         <Card className="p-6 sm:p-8 gap-6">
-          <ul
-            className="flex flex-wrap items-center gap-3"
-            aria-label="الدفعات المشاركة"
-          >
+          <AvatarGroup aria-label="الدفعات المشاركة">
             {participatingBatches.map((batch) => (
               <AvatarStripItem
                 key={batch.id}
@@ -115,22 +126,20 @@ export default function Contributors() {
                 avatarClassName="size-13 md:size-12 bg-card"
               />
             ))}
-          </ul>
+          </AvatarGroup>
 
           <Separator className="bg-input/60" />
 
-          <ul
-            className="flex flex-wrap items-center gap-2.5 sm:gap-3"
-            aria-label="فريق المساهمين"
-          >
+          <AvatarGroup aria-label="فريق المساهمين">
             {individualContributors.map((person) => (
               <AvatarStripItem
                 key={person.id}
                 item={person}
+                showSubtitle
                 avatarClassName="size-12 md:size-10"
               />
             ))}
-          </ul>
+          </AvatarGroup>
         </Card>
       </TooltipProvider>
     </section>
