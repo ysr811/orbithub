@@ -1,42 +1,45 @@
 "use server";
 
 import { updateTag } from "next/cache";
-
-const REVALIDATE_COOLDOWN_MS = 60_000;
-let lastRevalidatedAt = 0;
+import { getBackendUrl } from "@/features/materials/api/materials";
 
 /**
- * Server Action to purge the 'summaries' cache tag on-demand.
- * Enforces a server-side cooldown to prevent Drive API quota exhaustion.
+ * Server Action that asks the Express backend to re-index Google Drive
+ * and purges the Next.js 'summaries' cache tag on success.
  */
 export async function revalidateMaterialsAction() {
   try {
-    const now = Date.now();
-    const elapsed = now - lastRevalidatedAt;
+    const headers = process.env.API_SECRET
+      ? { Authorization: `Bearer ${process.env.API_SECRET}` }
+      : undefined;
 
-    if (lastRevalidatedAt > 0 && elapsed < REVALIDATE_COOLDOWN_MS) {
-      const remainingSeconds = Math.ceil(
-        (REVALIDATE_COOLDOWN_MS - elapsed) / 1000
-      );
+    const res = await fetch(`${getBackendUrl()}/api/materials/reindex`, {
+      method: "POST",
+      headers,
+      cache: "no-store",
+    });
+
+    const data = await res.json().catch(() => null);
+
+    if (!res.ok || !data?.success) {
       return {
         success: false,
-        cooldownSeconds: remainingSeconds,
-        error: `تم تحديث الفهرس للتو. يرجى الانتظار ${remainingSeconds} ثانية قبل إعادة المحاولة.`,
+        cooldownSeconds: data?.cooldownSeconds,
+        error: data?.error || "حدث خطأ أثناء تحديث الفهرس.",
       };
     }
 
     updateTag("summaries");
-    lastRevalidatedAt = now;
 
     return {
       success: true,
-      message: "تم تحديث وفهرسة الملازم بنجاح!",
-      timestamp: new Date(now).toISOString(),
+      message: data.message || "تم تحديث وفهرسة الملازم بنجاح!",
+      timestamp: data.timestamp || new Date().toISOString(),
     };
   } catch {
     return {
       success: false,
-      error: "حدث خطأ أثناء تحديث الفهرس.",
+      error: "تعذر الاتصال بالخادم أثناء تحديث الفهرس.",
     };
   }
 }

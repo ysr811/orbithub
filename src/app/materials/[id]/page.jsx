@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getMaterialPageCount, getSummaryById } from "@/features/materials/api/drive";
+import { getMaterialPageCount, getSummaryById } from "@/features/materials/api/materials";
 import { cleanFileTitle, getLevelLabel } from "@/lib/academics";
 import DetailView from "@/features/materials/components/DetailView";
 import DetailSkeleton from "@/features/materials/components/DetailSkeleton";

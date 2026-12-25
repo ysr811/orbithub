@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, FolderSearch } from "lucide-react";
-import { getSummaries } from "@/features/materials/api/drive";
+import { getSummaries } from "@/features/materials/api/materials";
 import { Button } from "@/components/ui/button";
 import EmptyState from "@/components/shared/EmptyState";
 import Client from "@/features/materials/components/Client";

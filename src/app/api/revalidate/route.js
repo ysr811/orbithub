@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { revalidateTag } from "next/cache";
+import { getBackendUrl } from "@/features/materials/api/materials";
 
 function verifySecret(providedSecret, expectedSecret) {
   if (!providedSecret || !expectedSecret) return false;
@@ -20,7 +21,7 @@ function verifySecret(providedSecret, expectedSecret) {
  */
 export async function POST(request) {
   try {
-    const expectedSecret = process.env.REVALIDATE_SECRET;
+    const expectedSecret = process.env.API_SECRET || process.env.REVALIDATE_SECRET;
     const authHeader = request.headers.get("authorization");
     let providedSecret = authHeader?.startsWith("Bearer ")
       ? authHeader.slice(7).trim()
@@ -41,13 +42,34 @@ export async function POST(request) {
       );
     }
 
+    const headers = process.env.API_SECRET
+      ? { Authorization: `Bearer ${process.env.API_SECRET}` }
+      : undefined;
+
+    const backendRes = await fetch(`${getBackendUrl()}/api/materials/reindex`, {
+      method: "POST",
+      headers,
+      cache: "no-store",
+    });
+
+    const backendData = await backendRes.json().catch(() => null);
+
+    // Allow 429 cooldown without blocking Next.js cache tag invalidation.
+    if (!backendRes.ok && backendRes.status !== 429) {
+      return Response.json(
+        { error: backendData?.error || "Failed to reindex backend" },
+        { status: 502 }
+      );
+    }
+
     revalidateTag("summaries", { expire: 0 });
 
     return Response.json({
       revalidated: true,
       tag: "summaries",
-      message: "تم تحديث وفهرسة الملازم بنجاح!",
-      timestamp: new Date().toISOString(),
+      cooldown: backendRes.status === 429,
+      message: backendData?.message || "تم تحديث وفهرسة الملازم بنجاح!",
+      timestamp: backendData?.timestamp || new Date().toISOString(),
     });
   } catch {
     return Response.json(

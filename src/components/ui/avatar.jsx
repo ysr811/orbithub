@@ -71,7 +71,7 @@ function AvatarFallback({ className, colorKey, children, ...props }) {
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full font-cairo text-xs font-bold",
+        "flex size-full items-center justify-center rounded-[inherit] font-cairo text-xs font-bold",
         colorClass,
         className
       )}

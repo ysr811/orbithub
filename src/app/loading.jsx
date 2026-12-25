@@ -1,13 +1,14 @@
 import Image from "next/image";
+import ScrollLock from "@/components/shared/ScrollLock";
 
 export default function Loading() {
   return (
     <div
       dir="rtl"
-      data-page-skeleton=""
       data-lenis-prevent=""
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background text-foreground select-none gap-12"
     >
+      <ScrollLock />
       <Image
         src="/logo/light-icon.svg"
         alt="Orbit Logo"

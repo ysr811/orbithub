@@ -1,12 +1,14 @@
+import ScrollLock from "@/components/shared/ScrollLock";
+
 export default function DocArticleSkeleton() {
   return (
     <div
       role="status"
       aria-label="جاري تحميل المقال..."
-      data-page-skeleton=""
       data-lenis-prevent=""
       className="w-full max-w-4xl mx-auto flex flex-col gap-6 font-cairo"
     >
+      <ScrollLock />
       <div
         className="flex items-center justify-between gap-2 pb-3"
         aria-hidden="true"

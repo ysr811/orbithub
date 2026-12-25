@@ -31,14 +31,18 @@ function getInitials(name) {
     .join(" ");
 }
 
-function AvatarStripItem({ item, avatarClassName, showSubtitle = false }) {
+function AvatarStripItem({
+  item,
+  avatarClassName,
+  triggerClassName = "rounded-full",
+  showSubtitle = false,
+}) {
   const fullLabel =
     showSubtitle && item.subtitle
       ? `${item.name} — ${item.subtitle}`
       : item.name;
   const fallbackText = item.fallback?.trim() || getInitials(item.name);
-  const triggerClass =
-    "inline-flex rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer";
+  const triggerClass = `inline-flex ${triggerClassName} outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer`;
 
   const avatarNode = (
     <Avatar className={avatarClassName}>
@@ -114,7 +118,8 @@ export default function Contributors() {
                     key={batch.id}
                     item={batch}
                     showSubtitle
-                    avatarClassName="size-14 md:size-13 bg-card"
+                    triggerClassName="rounded-xl"
+                    avatarClassName="size-14 md:size-13 rounded-xl bg-card"
                   />
                 ))}
               </AvatarGroup>

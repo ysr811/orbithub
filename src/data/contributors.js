@@ -18,7 +18,7 @@ export const participatingBatches = [
   },
   {
     id: 2,
-    name: " Elite 10",
+    name: "دفعة Elite 10",
     subtitle: "علوم حاسوب",
     image: "/contributors/batches/elite.png",
     href: "https://www.instagram.com/elite.cs.10/",
@@ -32,16 +32,9 @@ export const participatingBatches = [
   },
   {
     id: 4,
-    name: "",
+    name: "دفعة Code_x 9",
     subtitle: "تقنية المعلومات",
-    image: "/contributors/batches/",
-    href: "",
-  },
-  {
-    id: 5,
-    name: "NAN",
-    subtitle: "",
-    image: "/contributors/batches/",
+    image: "/contributors/batches/code_x.png",
     href: "",
   }
 ];
@@ -91,7 +84,7 @@ export const individualContributors = [
   },
   {
     id: 7,
-    name: "مجمد بامحرز",
+    name: "محمد بامحرز - رئيس الجنة العلمية",
     subtitle: "تنظيم المقررات",
     image: "/contributors/people/",
     href: "",
