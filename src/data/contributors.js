@@ -65,28 +65,28 @@ export const individualContributors = [
     id: 4,
     name: "انس حمزه الحامد - مندوب orbit",
     subtitle: "تنظيم المقررات",
-    image: "/contributors/people/",
+    image: "",
     href: "",
   },
   {
     id: 5,
     name: "صالح الدقيل",
     subtitle: "تنظيم المقررات",
-    image: "/contributors/people/",
+    image: "",
     href: "",
   },
   {
     id: 6,
     name: "ابراهيم صالح",
     subtitle: "تنظيم المقررات",
-    image: "/contributors/people/",
+    image: "",
     href: "",
   },
   {
     id: 7,
     name: "محمد بامحرز - رئيس الجنة العلمية",
     subtitle: "تنظيم المقررات",
-    image: "/contributors/people/",
+    image: "",
     href: "",
   }
 ];

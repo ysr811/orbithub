@@ -18,7 +18,7 @@ function AccordionItem({ className, ...props }) {
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("group/accordion-item border-b border-border last:border-b-0 hover:bg-muted/40 duration-200", className)}
+      className={cn("group/accordion-item border-b border-border last:border-b-0 hover:bg-gray-100  transition-colors duration-200", className)}
       {...props}
     />
   );

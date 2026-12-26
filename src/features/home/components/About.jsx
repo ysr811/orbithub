@@ -10,7 +10,7 @@ export default function About() {
     >
       <div className="w-full will-change-transform overflow-x-hidden py-3 lg:py-0">
         <Image
-          src="/about.png"
+          src="/about.webp"
           alt="رفيقك في رحلتك الجامعية - عن منصة أوربيت"
           width={2000}
           height={984}

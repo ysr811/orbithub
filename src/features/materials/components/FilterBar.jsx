@@ -19,7 +19,7 @@ export default function MaterialFilterBar({
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   return (
-    <div className="w-full sm:max-w-md md:max-w-lg font-cairo">
+    <div className="w-full overflow-x-clip px-[3px] sm:max-w-md md:max-w-lg font-cairo">
       <div
         className={cn(
           "flex items-center w-full transition-all duration-300",
@@ -55,46 +55,50 @@ export default function MaterialFilterBar({
         <div
           aria-hidden={isSearchFocused || undefined}
           className={cn(
-            "flex items-center gap-2 sm:gap-2.5 shrink-0 transition-all duration-300 ease-out sm:max-w-none sm:opacity-100 sm:overflow-visible sm:pointer-events-auto",
+            "grid shrink-0 transition-[grid-template-columns,opacity] duration-300 ease-out sm:grid-cols-[1fr] sm:opacity-100 sm:pointer-events-auto",
             isSearchFocused
-              ? "max-w-0 opacity-0 overflow-hidden pointer-events-none"
-              : "max-w-60 opacity-100 overflow-visible"
+              ? "grid-cols-[0fr] opacity-0 pointer-events-none"
+              : "grid-cols-[1fr] opacity-100"
           )}
         >
-          <Button
-            type="button"
-            variant="outline"
-            size="default"
-            onClick={onOpenDrawer}
-            icon={<Funnel className="text-primary" />}
-            className="relative overflow-visible shrink-0"
-            aria-label="فتح خيارات التصفية"
-          >
-            فلتر
-            {activeFilterCount > 0 && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-xs bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center leading-none"
+          <div className="min-w-0 overflow-hidden py-2 -my-2">
+            <div className="flex items-center gap-2 sm:gap-2.5 ps-2">
+              <Button
+                type="button"
+                variant="secondary"
+                size="default"
+                onClick={onOpenDrawer}
+                icon={<Funnel className="text-primary" />}
+                className="relative overflow-visible shrink-0 border-4 border-white"
+                aria-label="فتح خيارات التصفية"
               >
-                {activeFilterCount}
-              </span>
-            )}
-          </Button>
+                فلتر
+                {activeFilterCount > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-xs bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center leading-none"
+                  >
+                    {activeFilterCount}
+                  </span>
+                )}
+              </Button>
 
-          {setViewMode && (
-            <ToggleGroup
-              value={viewMode}
-              onValueChange={setViewMode}
-              aria-label="طريقة عرض الملازم"
-            >
-              <ToggleGroupItem value="grid" aria-label="عرض كبطاقات">
-                <LayoutGrid />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="list" aria-label="عرض كقائمة ملفات">
-                <List />
-              </ToggleGroupItem>
-            </ToggleGroup>
-          )}
+              {setViewMode && (
+                <ToggleGroup
+                  value={viewMode}
+                  onValueChange={setViewMode}
+                  aria-label="طريقة عرض الملازم"
+                >
+                  <ToggleGroupItem value="grid" aria-label="عرض كبطاقات">
+                    <LayoutGrid />
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="list" aria-label="عرض كقائمة ملفات">
+                    <List />
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>

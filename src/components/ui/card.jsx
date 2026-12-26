@@ -13,10 +13,10 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card text-foreground font-cairo shadow-none data-[size=sm]:rounded-xl data-[size=sm]:gap-3",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl border border-white bg-card text-foreground font-cairo shadow-none data-[size=sm]:rounded-xl data-[size=sm]:gap-3",
         padding === "default" ? "p-5 sm:p-6 data-[size=sm]:p-4" : "p-0 data-[size=sm]:p-0",
         interactive &&
-          "hover:border-primary/40 transition-colors duration-150 cursor-pointer",
+          "transition-colors duration-150 cursor-pointer",
         className
       )}
       {...props}

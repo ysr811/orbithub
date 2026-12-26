@@ -15,7 +15,8 @@
 }
 
 :root {
-  --background: #F8F9FE;
+  /* --background: #F8F9FE; */
+  --background: #F1F5F9;
   --foreground: #0E0F28;
   --surface: #FFFFFF;
   --card: #FFFFFF;
@@ -24,7 +25,7 @@
   --popover-foreground: #0E0F28;
   --primary: #2A3EF4;
   --primary-foreground: #FFFFFF;
-  --secondary: #E4E5F2;
+  --secondary: #FFFFFF;
   --secondary-foreground: #0E0F28;
   --muted: #E8EAF5;
   --muted-foreground: #5B5F7D;
