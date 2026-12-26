@@ -10,7 +10,7 @@ export default function DocCard({ doc }) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
-    <Card interactive padding="none" className="relative gap-0">
+    <Card interactive padding="none" className="relative gap-0 border-3">
       <Link
         href={`/decs/${doc.slug}`}
         className="absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"

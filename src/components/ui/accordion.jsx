@@ -8,7 +8,7 @@ function Accordion({ className, ...props }) {
   return (
     <AccordionPrimitive.Root
       data-slot="accordion"
-      className={cn("flex flex-col font-cairo bg-white rounded-2xl overflow-hidden border border-white", className)}
+      className={cn("flex flex-col font-cairo bg-white rounded-2xl overflow-hidden border-3 border-white", className)}
       {...props}
     />
   );

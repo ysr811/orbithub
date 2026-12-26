@@ -11,7 +11,7 @@ const FEATURES = [
     title: "الوصول الفوري بدون تسجيل دخول أو تعقيد",
     description:
       "افتح المنصة وصل إلى ملزمتك مباشرة في ثوانٍ، دون الحاجة لإنشاء حساب أو البحث وسط روابط وقنوات تيليجرام المبعثرة.",
-    image: "/features/features-1.png",
+    image: "/features/features-1.jpeg",
     imageAlt: "الوصول الفوري إلى الملازم الدراسية من الجوال بدون تسجيل دخول",
   },
   {
@@ -19,7 +19,7 @@ const FEATURES = [
     title: "تنظيم ذكي حسب التخصص والمستوى والترم",
     description:
       "كل مقرر وأستاذ في مكانه الصحيح حسب تخصصك ومستواك وفصلك الدراسي، بعيداً عن فوضى المجلدات وتشتت الملفات.",
-    image: "/features/features-2.png",
+    image: "/features/features-2.jpeg",
     imageAlt: "هيكل تنظيمي ذكي للمقررات حسب التخصص والمستوى والفصل الدراسي",
   },
   {
@@ -27,7 +27,7 @@ const FEATURES = [
     title: "تحديث تلقائي ومستمر من Google Drive",
     description:
       "مزامنة تلقائية ومستمرة مع ملفات الدفعات المعتمدة على Google Drive لتصلك أحدث الملازم والمراجعات طوال الفصل دون تأخير.",
-    image: "/features/features-3.png",
+    image: "/features/features-3.jpeg",
     imageAlt: "مزامنة وتحديث تلقائي مستمر للملازم من Google Drive",
   },
 ];
